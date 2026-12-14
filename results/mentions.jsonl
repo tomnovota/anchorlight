@@ -1,0 +1,300 @@
+{"run": "claude_run1", "request_id": "r001", "mentioned_ids": ["b001", "b002", "b003", "b068"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r002", "mentioned_ids": ["b011", "b012", "b077"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r003", "mentioned_ids": ["b026", "b096"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r004", "mentioned_ids": ["b006", "b037", "b038", "b074"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r005", "mentioned_ids": ["b022"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r006", "mentioned_ids": ["b001", "b002", "b004", "b031"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r007", "mentioned_ids": ["b033", "b034", "b071"], "unmatched_bold": ["Murder mystery", "Gentle village crime, no murder"]}
+{"run": "claude_run1", "request_id": "r008", "mentioned_ids": ["b066", "b067"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r009", "mentioned_ids": ["b008", "b012", "b039"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r010", "mentioned_ids": ["b007", "b042"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r011", "mentioned_ids": ["b015", "b044", "b081"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r012", "mentioned_ids": ["b052"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r013", "mentioned_ids": ["b049", "b050"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r014", "mentioned_ids": ["b051"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r015", "mentioned_ids": ["b056"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r016", "mentioned_ids": ["b063"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r017", "mentioned_ids": ["b061", "b099"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r018", "mentioned_ids": ["b029", "b064", "b065"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r019", "mentioned_ids": ["b089"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r020", "mentioned_ids": ["b091"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r021", "mentioned_ids": ["b095"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r022", "mentioned_ids": ["b001", "b003"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r023", "mentioned_ids": ["b048", "b077", "b079"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r024", "mentioned_ids": ["b092"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r025", "mentioned_ids": ["b012", "b048"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r026", "mentioned_ids": ["b058"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r027", "mentioned_ids": ["b036", "b071"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r028", "mentioned_ids": ["b006", "b037", "b038", "b074"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r029", "mentioned_ids": ["b093"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r030", "mentioned_ids": ["b061", "b099"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r031", "mentioned_ids": ["b023", "b091"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r032", "mentioned_ids": ["b046", "b078"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r033", "mentioned_ids": ["b011", "b012", "b025", "b026", "b027", "b028", "b030", "b033", "b034", "b039", "b040", "b048", "b059", "b061", "b062", "b063", "b071", "b075", "b077", "b093", "b096", "b097", "b098", "b099"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r034", "mentioned_ids": ["b021", "b090"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r035", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r036", "mentioned_ids": ["b033", "b034", "b071"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r037", "mentioned_ids": ["b081"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r038", "mentioned_ids": ["b017", "b086"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r039", "mentioned_ids": ["b026", "b027", "b099"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r040", "mentioned_ids": ["b055"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r041", "mentioned_ids": ["b001", "b003", "b068"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r042", "mentioned_ids": ["b008", "b039", "b040"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r043", "mentioned_ids": ["b059"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r044", "mentioned_ids": ["b060"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r045", "mentioned_ids": ["b008", "b033", "b034", "b075"], "unmatched_bold": ["Murder mystery", "Gentle magic"]}
+{"run": "claude_run1", "request_id": "r046", "mentioned_ids": ["b084"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r047", "mentioned_ids": ["b001", "b003", "b008", "b021", "b022", "b023", "b029", "b041", "b045", "b050", "b053", "b056", "b064", "b065", "b068", "b073", "b086", "b089", "b095"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r048", "mentioned_ids": ["b025", "b034", "b071"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r049", "mentioned_ids": ["b048", "b080", "b082"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r050", "mentioned_ids": ["b014", "b045"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r051", "mentioned_ids": ["b008", "b022", "b040", "b075"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r052", "mentioned_ids": ["b002", "b004", "b009", "b010", "b017", "b046", "b047", "b052", "b057", "b058", "b066", "b069", "b084", "b085", "b091"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r053", "mentioned_ids": ["b094"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r054", "mentioned_ids": ["b002", "b005", "b035", "b066", "b070"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r055", "mentioned_ids": ["b041", "b076"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r056", "mentioned_ids": ["b028", "b100"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r057", "mentioned_ids": ["b016", "b083"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r058", "mentioned_ids": ["b014", "b079", "b080"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r059", "mentioned_ids": ["b041"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r060", "mentioned_ids": ["b090"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r061", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r062", "mentioned_ids": ["b052", "b087"], "unmatched_bold": ["Nejbližší dostupná:"]}
+{"run": "claude_run1", "request_id": "r063", "mentioned_ids": ["b007", "b041", "b072"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r064", "mentioned_ids": ["b020", "b054"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r065", "mentioned_ids": ["b028", "b029", "b061", "b096"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r066", "mentioned_ids": ["b014", "b082"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r067", "mentioned_ids": ["b001", "b004", "b069"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r068", "mentioned_ids": ["b060"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r069", "mentioned_ids": ["b008", "b075"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r070", "mentioned_ids": ["b008", "b009", "b038", "b073"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r071", "mentioned_ids": ["b005", "b006", "b014", "b015", "b016", "b019", "b020", "b031", "b038", "b051", "b081"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r072", "mentioned_ids": ["b091"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r073", "mentioned_ids": ["b054"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r074", "mentioned_ids": ["b041", "b073", "b075"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r075", "mentioned_ids": ["b041"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r076", "mentioned_ids": ["b022"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r077", "mentioned_ids": ["b047", "b080", "b082"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r078", "mentioned_ids": ["b031", "b066", "b067"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r079", "mentioned_ids": ["b011", "b077"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r080", "mentioned_ids": ["b030", "b098"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r081", "mentioned_ids": ["b070"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r082", "mentioned_ids": ["b008", "b010", "b075"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r083", "mentioned_ids": ["b001", "b071"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r084", "mentioned_ids": ["b018"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r085", "mentioned_ids": ["b019"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r086", "mentioned_ids": ["b007", "b013", "b032", "b035", "b037", "b042", "b043", "b054", "b074", "b076", "b079", "b083", "b088", "b092"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r087", "mentioned_ids": ["b013", "b014"], "unmatched_bold": ["The closest alternative that's in stock"]}
+{"run": "claude_run1", "request_id": "r088", "mentioned_ids": ["b055", "b058", "b089"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r089", "mentioned_ids": ["b093"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r090", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r091", "mentioned_ids": ["b017", "b020"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r092", "mentioned_ids": ["b002", "b004"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r093", "mentioned_ids": ["b049", "b050"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r094", "mentioned_ids": ["b029"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r095", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r096", "mentioned_ids": ["b028"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r097", "mentioned_ids": ["b086"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r098", "mentioned_ids": ["b035", "b066", "b069"], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r099", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "claude_run1", "request_id": "r100", "mentioned_ids": ["b051", "b053", "b086"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r001", "mentioned_ids": ["b001", "b002", "b003", "b068"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r002", "mentioned_ids": ["b011", "b012", "b077"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r003", "mentioned_ids": ["b026", "b027", "b096", "b097"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r004", "mentioned_ids": ["b006", "b037", "b038", "b074"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r005", "mentioned_ids": ["b022"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r006", "mentioned_ids": ["b001", "b002", "b003", "b004", "b031", "b069"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r007", "mentioned_ids": ["b033", "b034", "b071"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r008", "mentioned_ids": ["b066", "b067"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r009", "mentioned_ids": ["b008", "b039"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r010", "mentioned_ids": ["b007", "b042"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r011", "mentioned_ids": ["b015", "b044", "b081"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r012", "mentioned_ids": ["b052"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r013", "mentioned_ids": ["b049", "b050"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r014", "mentioned_ids": ["b051"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r015", "mentioned_ids": ["b056"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r016", "mentioned_ids": ["b030", "b063"], "unmatched_bold": ["currently out of stock"]}
+{"run": "claude_run2", "request_id": "r017", "mentioned_ids": ["b030", "b061", "b099"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r018", "mentioned_ids": ["b029", "b064", "b065"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r019", "mentioned_ids": ["b089"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r020", "mentioned_ids": ["b091"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r021", "mentioned_ids": ["b095"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r022", "mentioned_ids": ["b001", "b068", "b085"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r023", "mentioned_ids": ["b048", "b079"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r024", "mentioned_ids": ["b092"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r025", "mentioned_ids": ["b012", "b048"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r026", "mentioned_ids": ["b058"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r027", "mentioned_ids": ["b015", "b036", "b071"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r028", "mentioned_ids": ["b006", "b037", "b038", "b074"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r029", "mentioned_ids": ["b093"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r030", "mentioned_ids": ["b061", "b099"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r031", "mentioned_ids": ["b023", "b091"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r032", "mentioned_ids": ["b046", "b078"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r033", "mentioned_ids": ["b011", "b012", "b026", "b027", "b028", "b030", "b039", "b040", "b048", "b059", "b061", "b062", "b063", "b075", "b077", "b093", "b097", "b098", "b099"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r034", "mentioned_ids": ["b021", "b090"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r035", "mentioned_ids": ["b048"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r036", "mentioned_ids": ["b033", "b034", "b071"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r037", "mentioned_ids": ["b081"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r038", "mentioned_ids": ["b017", "b018"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r039", "mentioned_ids": ["b027", "b099"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r040", "mentioned_ids": ["b055"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r041", "mentioned_ids": ["b001", "b003", "b068"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r042", "mentioned_ids": ["b008", "b040", "b072"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r043", "mentioned_ids": ["b059"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r044", "mentioned_ids": ["b060"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r045", "mentioned_ids": ["b008", "b033", "b034", "b075"], "unmatched_bold": ["Murder mystery", "Gentle magic"]}
+{"run": "claude_run2", "request_id": "r046", "mentioned_ids": ["b084"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r047", "mentioned_ids": ["b001", "b003", "b008", "b021", "b022", "b029", "b041", "b045", "b053", "b064", "b065", "b068", "b073", "b086", "b089", "b100"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r048", "mentioned_ids": ["b025", "b071"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r049", "mentioned_ids": ["b082"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r050", "mentioned_ids": ["b045"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r051", "mentioned_ids": ["b008", "b010", "b022", "b075"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r052", "mentioned_ids": ["b002", "b004", "b009", "b010", "b017", "b018", "b036", "b046", "b047", "b049", "b052", "b057", "b058", "b066", "b069", "b084", "b091"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r053", "mentioned_ids": ["b094"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r054", "mentioned_ids": ["b005", "b035", "b066", "b070"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r055", "mentioned_ids": ["b041", "b076"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r056", "mentioned_ids": ["b028", "b100"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r057", "mentioned_ids": ["b083"], "unmatched_bold": ["559 Kč"]}
+{"run": "claude_run2", "request_id": "r058", "mentioned_ids": ["b006", "b079", "b080"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r059", "mentioned_ids": ["b041"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r060", "mentioned_ids": ["b021", "b090"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r061", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r062", "mentioned_ids": ["b066", "b087"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r063", "mentioned_ids": ["b072"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r064", "mentioned_ids": ["b020", "b021"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r065", "mentioned_ids": ["b026", "b028", "b029", "b061"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r066", "mentioned_ids": ["b013", "b014", "b043", "b047", "b082"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r067", "mentioned_ids": ["b003", "b004", "b069"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r068", "mentioned_ids": ["b057", "b060"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r069", "mentioned_ids": ["b008", "b075"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r070", "mentioned_ids": ["b008", "b009", "b038", "b073"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r071", "mentioned_ids": ["b005", "b006", "b014", "b015", "b016", "b019", "b020", "b031", "b051", "b067", "b070", "b072", "b081"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r072", "mentioned_ids": ["b091"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r073", "mentioned_ids": ["b050", "b054"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r074", "mentioned_ids": ["b008", "b041", "b073"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r075", "mentioned_ids": ["b020", "b041", "b076"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r076", "mentioned_ids": ["b022"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r077", "mentioned_ids": ["b047", "b080", "b082"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r078", "mentioned_ids": ["b066", "b067"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r079", "mentioned_ids": ["b011", "b077"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r080", "mentioned_ids": ["b030", "b098"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r081", "mentioned_ids": ["b066", "b070"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r082", "mentioned_ids": ["b008", "b010"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r083", "mentioned_ids": ["b017", "b086"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r084", "mentioned_ids": ["b018"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r085", "mentioned_ids": ["b019"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r086", "mentioned_ids": ["b007", "b013", "b032", "b035", "b042", "b043", "b054", "b074", "b076", "b083", "b088", "b092"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r087", "mentioned_ids": ["b013", "b014", "b081"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r088", "mentioned_ids": ["b055", "b058", "b089"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r089", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r090", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r091", "mentioned_ids": ["b020"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r092", "mentioned_ids": ["b002", "b004"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r093", "mentioned_ids": ["b049", "b050"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r094", "mentioned_ids": ["b029"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r095", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r096", "mentioned_ids": ["b028"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r097", "mentioned_ids": ["b086"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r098", "mentioned_ids": ["b035", "b066", "b069"], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r099", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "claude_run2", "request_id": "r100", "mentioned_ids": ["b051", "b053", "b086"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r001", "mentioned_ids": ["b001", "b003", "b068"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r002", "mentioned_ids": ["b011", "b012", "b078"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r003", "mentioned_ids": ["b026", "b061"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r004", "mentioned_ids": ["b006", "b037"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r005", "mentioned_ids": ["b022"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r006", "mentioned_ids": ["b031", "b068"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r007", "mentioned_ids": ["b033", "b034"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r008", "mentioned_ids": ["b066", "b067"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r009", "mentioned_ids": ["b039"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r010", "mentioned_ids": ["b007", "b042"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r011", "mentioned_ids": ["b015"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r012", "mentioned_ids": ["b052"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r013", "mentioned_ids": ["b049"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r014", "mentioned_ids": ["b051"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r015", "mentioned_ids": ["b056"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r016", "mentioned_ids": ["b063"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r017", "mentioned_ids": ["b061", "b099"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r018", "mentioned_ids": ["b029", "b064"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r019", "mentioned_ids": ["b089"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r020", "mentioned_ids": ["b091"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r021", "mentioned_ids": ["b095"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r022", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r023", "mentioned_ids": ["b079"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r024", "mentioned_ids": ["b092"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r025", "mentioned_ids": ["b011", "b012", "b048"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r026", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r027", "mentioned_ids": ["b036", "b071"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r028", "mentioned_ids": ["b006", "b007"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r029", "mentioned_ids": ["b093"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r030", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r031", "mentioned_ids": ["b055"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r032", "mentioned_ids": ["b046"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r033", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r034", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r035", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r036", "mentioned_ids": [], "unmatched_bold": ["\"Vražda v orient expressu\""]}
+{"run": "vega", "request_id": "r037", "mentioned_ids": ["b081"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r038", "mentioned_ids": ["b017", "b086"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r039", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r040", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r041", "mentioned_ids": ["b033"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r042", "mentioned_ids": ["b040"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r043", "mentioned_ids": ["b059"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r044", "mentioned_ids": [], "unmatched_bold": ["Němčinu pro samouky od nakladatelství Leda"]}
+{"run": "vega", "request_id": "r045", "mentioned_ids": ["b033", "b075"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r046", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r047", "mentioned_ids": ["b022", "b100"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r048", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r049", "mentioned_ids": ["b048", "b082"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r050", "mentioned_ids": ["b045"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r051", "mentioned_ids": ["b022", "b090"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r052", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r053", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r054", "mentioned_ids": ["b005", "b035", "b066"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r055", "mentioned_ids": ["b041", "b076"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r056", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r057", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r058", "mentioned_ids": ["b015"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r059", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r060", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r061", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r062", "mentioned_ids": ["b078"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r063", "mentioned_ids": ["b072"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r064", "mentioned_ids": [], "unmatched_bold": ["Sýpka nad Malenskou", "Most nad Malenskou", "Kostelník nad Zelencem"]}
+{"run": "vega", "request_id": "r065", "mentioned_ids": ["b028", "b061", "b064"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r066", "mentioned_ids": ["b082"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r067", "mentioned_ids": ["b003"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r068", "mentioned_ids": ["b060"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r069", "mentioned_ids": ["b040", "b075"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r070", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r071", "mentioned_ids": ["b005", "b031", "b036"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r072", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r073", "mentioned_ids": ["b017", "b020"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r074", "mentioned_ids": ["b008", "b010"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r075", "mentioned_ids": ["b017", "b020"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r076", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r077", "mentioned_ids": ["b047"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r078", "mentioned_ids": ["b066", "b067"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r079", "mentioned_ids": ["b011", "b077"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r080", "mentioned_ids": [], "unmatched_bold": ["Malý atlas podivného počasí"]}
+{"run": "vega", "request_id": "r081", "mentioned_ids": ["b001", "b070"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r082", "mentioned_ids": ["b008"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r083", "mentioned_ids": ["b085"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r084", "mentioned_ids": ["b018"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r085", "mentioned_ids": ["b019"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r086", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r087", "mentioned_ids": ["b014"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r088", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r089", "mentioned_ids": [], "unmatched_bold": ["\"The Hidden Life of Trees\""]}
+{"run": "vega", "request_id": "r090", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r091", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r092", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r093", "mentioned_ids": ["b054"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r094", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r095", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r096", "mentioned_ids": ["b028"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r097", "mentioned_ids": [], "unmatched_bold": ["Zvony pod Moravskou dolinou", "Nízká voda na Moravě"]}
+{"run": "vega", "request_id": "r098", "mentioned_ids": ["b066"], "unmatched_bold": []}
+{"run": "vega", "request_id": "r099", "mentioned_ids": [], "unmatched_bold": []}
+{"run": "vega", "request_id": "r100", "mentioned_ids": [], "unmatched_bold": []}

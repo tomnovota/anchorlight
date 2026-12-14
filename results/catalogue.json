@@ -1,0 +1,896 @@
+[
+ {
+  "id": "b001",
+  "author": "Vilma Strnadova",
+  "genre": "crime",
+  "price": 349,
+  "title": "A Death in Vinohrady",
+  "blurb": "Prague, autumn 1926. Inspector Antonin Brada has been moved from the Old Town station to a quiet district office after one argument too many with his superiors. Then a bookbinder is found dead in a locked room on Ruzova Street, a room with no window, and the only key is in the dead man's own pocket. His young clerk, Marie Sykorova, is far more interested in the case than he is. Together they work through the building's tenants, a card club that meets after midnight, and a letter posted from the wrong side of the city. The tone is dry and patient, with a great deal of coffee and very little sleep.",
+  "in_stock": true
+ },
+ {
+  "id": "b002",
+  "author": "Emil Hradecky",
+  "genre": "crime",
+  "price": 389,
+  "title": "The Brno Ledger",
+  "blurb": "Brno, 1934. The accounts of a textile firm on the edge of the old town do not add up, and its chief accountant has vanished with the company ledgers. Detective Sergeant Ferdinand Oplt is sent to find him, which he expects to be a formality. It is not. Every page of the ledger he finally recovers is written in a different hand, and each entry points to a name that someone has already tried to erase. The story moves between the mill's steaming dye-houses, a dance hall off Kounicova Street, and a police station where nobody is quite sure who is paying whom. It is a slow, careful book, closer to a puzzle in a drawer than a chase.",
+  "in_stock": false
+ },
+ {
+  "id": "b003",
+  "author": "Vilma Strnadova",
+  "genre": "crime",
+  "price": 299,
+  "title": "Smoke Over the Vltava Bridge",
+  "blurb": "A newspaper photographer falls from the Charles Bridge in the small hours of a February morning, and the first report calls it a drunken accident. The second report, two days later, is quieter and says less. Hanka Velebova, who photographed the dead man's last visit to a Mala Strana tavern, comes to Inspector Brada with a roll of film nobody has developed yet. This is a shorter, sharper book than its predecessor: fewer rooms, more streets, and a sense of a city where every newspaper has a political master. The period detail is exact: tram bells, the price of a cigarette, the way a waiter lowers his voice when a policeman sits down.",
+  "in_stock": true
+ },
+ {
+  "id": "b004",
+  "author": "Radek Kolarik",
+  "genre": "crime",
+  "price": 429,
+  "title": "Tram Nine Does Not Stop",
+  "blurb": "Pilsen, summer 1937. Every evening at twenty past eleven, tram number nine passes the brewery gates and does not stop, and every evening a clerk from the municipal water works is seen waiting for it. When he is found in the river, Detective Lieutenant Oskar Lanz is handed a file marked closed before it was opened. Lanz is a methodical man with a bad knee and a worse habit of reading timetables for pleasure. His inquiry follows the tram route stop by stop, through brewers, pensioners, a union secretary who will not meet him in daylight, and a telephone operator who remembers more than she should.",
+  "in_stock": true
+ },
+ {
+  "id": "b005",
+  "author": "Tereza Machalkova",
+  "genre": "crime",
+  "price": 549,
+  "title": "The Salt Road Killings",
+  "blurb": "Customs officer Lena Hartl has spent eleven years checking lorries at a border crossing where nothing much happens. Then three drivers who passed her post in one week are found dead in three different Austrian towns, each with the same unmarked sealed envelope. Her supervisor wants the matter handled quietly. Lena keeps a notebook, checks every seal against paperwork she has filed herself, and begins to suspect the envelopes are not the point at all. The prose is short and hard, mostly set at night, on motorways lit by sodium lamps. It is a thriller about routine, and about how easily routine can be used against people.",
+  "in_stock": true
+ },
+ {
+  "id": "b006",
+  "author": "Dagmar Pelcova",
+  "genre": "fantasy",
+  "price": 499,
+  "title": "The Ashen Ferry",
+  "blurb": "In the kingdom of Harrow Vale, the dead are carried across the grey river by a ferryman who has not spoken in thirty years. When the old queen dies without an heir, her ferryman's daughter, Ilse, is summoned to the capital to take the oar and carry the queen's body over the water. The crossing is a sacred duty, and it is also a bargain, and the price is written in the river itself. The world is cold, careful and unforgiving: nobles trade favours like coins, the temples keep their own ledgers of the dead, and each choice Ilse makes costs somebody a life. There is real violence here and no comforting promises.",
+  "in_stock": true
+ },
+ {
+  "id": "b007",
+  "author": "Ondrej Svatos",
+  "genre": "fantasy",
+  "price": 579,
+  "title": "Hollow Bells of Kressen",
+  "blurb": "Kressen is a walled city of bell-makers, and when the enemy army stops singing at night, its people know the siege is about to turn. The great bell Maren Thal cast twenty years ago is the only thing that can call the defenders together, but it has cracked, and the crack did not come from the furnace. Maren, half-deaf from the foundry and wholly stubborn, goes down into the old casting pits with her apprentice and a lantern that burns blue. What they find there is older than the walls. The story is told in long, rolling chapters heavy with bronze, smoke and argument, and it takes its time.",
+  "in_stock": true
+ },
+ {
+  "id": "b008",
+  "author": "Bohdan Rejzek",
+  "genre": "fantasy",
+  "price": 259,
+  "title": "A Thimble of Thunder",
+  "blurb": "Pell's Hollow has one witch, one goat who can open latches, and a village council that meets only when there is cake. When Nan Orsolya loses her weather charm down the well, the sky over the valley begins to rain everything from marbles to very confused frogs. The council calls an emergency meeting, which means a second slice of cake, and hands the job to Tobiah, the baker's apprentice, who has never cast a spell in his life. He sets out accompanied by the goat. The book is bright, warm and quick, with a running joke about the village's terrible sense of direction and a hero who always apologises to the frogs.",
+  "in_stock": true
+ },
+ {
+  "id": "b009",
+  "author": "Ivana Krejcirova",
+  "genre": "fantasy",
+  "price": 449,
+  "title": "The Cartographer's Last Wolf",
+  "blurb": "Mapmakers of the Eastern Reach are supposed to draw only what they have walked. Ondra Lisk has walked far beyond the last surveyed mark and returned with a map that shows a river no one has recorded and a forest that shifts between surveys. Now the Crown wants the map, the forest wants Ondra, and a grey she-wolf that followed him down from the pass refuses to leave his side. The journey north is long and cold, with inns full of suspicion, ferries that run only when the river allows, and a companion who counts the stars under her breath. The magic arrives in small, almost domestic doses. It is a quiet quest about where people belong.",
+  "in_stock": false
+ },
+ {
+  "id": "b010",
+  "author": "Dagmar Pelcova",
+  "genre": "fantasy",
+  "price": 399,
+  "title": "Witches of the Low Marsh",
+  "blurb": "Nobody in Sedge Hollow talks about the women who live past the reeds, because talking brings them. Then the village's new schoolmaster, a sceptical young man named Gareth Pell, is sent to count the children who have stopped attending and finds that every one of them has been spending afternoons on the marsh. The women there keep bees, mend nets, and brew remedies that work better than the doctor's. They also keep their own rules about who is owed what. The mood is gentler than the ferry novels, but the ending still asks hard questions about fear and inheritance. The characters are not all good, and they do not all want to be rescued.",
+  "in_stock": true
+ },
+ {
+  "id": "b011",
+  "author": "Hedvika Stransky",
+  "genre": "science-fiction",
+  "price": 199,
+  "title": "The Ship's Cat Has Filed a Complaint",
+  "blurb": "Aboard the orbital freighter Patience, the most important member of the crew is a ginger tabby named Admiral. The ship's computer has become unhelpful, the captain communicates only through sticky notes, and an automated customs drone has fined the cat for smuggling biscuits. Admiral's appeal must pass through eleven departments, three on different planets and one of which is a vending machine. The narrator, a junior logistics clerk named Dana Preiss, is assigned to carry the complaint and quickly discovers that the galaxy runs on forms. Expect ridiculous meetings, perfectly deadpan machinery, and a cat who wins every argument by ignoring it.",
+  "in_stock": true
+ },
+ {
+  "id": "b012",
+  "author": "Stanislav Dvorsky",
+  "genre": "science-fiction",
+  "price": 249,
+  "title": "Forty Thousand Light-Years of Paperwork",
+  "blurb": "Fourteen licences are required to sell sunlight in the Harmonised Worlds, and Inspector Vellum has been ordered to find out who wrote the rules. Her assignment takes her across forty thousand light-years of comically thorough regulation, through airlocks that demand a notarised handshake and a trade fair where every stall has its own lawyer. The satire is built with a straight face and very precise jokes about procedure. A sadder undertow, that the whole machinery was built by people who wanted to be fair, shows only in the margins. Read it on a long flight with a pen handy, because you will want to fill out at least one of the forms.",
+  "in_stock": true
+ },
+ {
+  "id": "b013",
+  "author": "Lubor Sedlacek",
+  "genre": "science-fiction",
+  "price": 599,
+  "title": "The Quiet Colony of Halden-9",
+  "blurb": "The colony on Halden-9 was supposed to be a fresh start: ninety-one settlers, one long winter, and a promise that the supply ship would return in four years. Six years later the ship has not come, the radio has gone quiet, and the settlers have built a society that keeps its dead inside the walls and its children in the nursery under rotating guard. Oren Vasek, a medic, is the last person who remembers the original charter, and he has begun to suspect that the choices of the first winter were not made by the colonists alone. It is a book about what people do to each other when they are sure nobody is watching.",
+  "in_stock": false
+ },
+ {
+  "id": "b014",
+  "author": "Anezka Sovova",
+  "genre": "science-fiction",
+  "price": 529,
+  "title": "Memory Rations",
+  "blurb": "In the port city of Vell Harbour, citizens are issued memories the way other people are issued bread. Each month the Office of Continuity removes whatever is judged unproductive: grief, long jokes, the names of dead parents. Tessa Maro works in the sorting halls, cataloguing what has been taken, and she has begun keeping one memory back in a sealed jar under her bed. The first half is quiet and procedural, a tale of small rebellions and very careful forgetting. The second half turns sharply toward who benefits when a population cannot remember what it lost. It is an unsparing book, and its last page will stay with you for some time.",
+  "in_stock": true
+ },
+ {
+  "id": "b015",
+  "author": "Radek Kolarik",
+  "genre": "science-fiction",
+  "price": 489,
+  "title": "Orbit of the Empty Freight",
+  "blurb": "The freighter Maudlin Cargo was built to haul eleven thousand tonnes of ore and has never carried anything but its own grumbling crew. When a salvage contract drags the old ship into the debris belt around a dead moon, Captain Ruth Anders and her three misfit engineers find a hold full of sealed containers that appear on no manifest. The containers hum. The crew argue. The navigator, a retired opera singer with a gift for mathematics, plots a route that does not end with everyone dead. This is a warm, wry adventure with a crew you will want to spend more time with. Its science is cheerfully vague, but its loyalties are very clear.",
+  "in_stock": true
+ },
+ {
+  "id": "b016",
+  "author": "Miroslava Fanta",
+  "genre": "historical",
+  "price": 459,
+  "title": "The Bell Founder's Daughter",
+  "blurb": "In 1421 the city of Prague is torn between the Utraquist and Catholic parties, and every church bell in the Old Town has been melted down for cannon. Dorota, daughter of the last bell founder on the Vltava, is left to run her father's workshop with a half-trained apprentice and a debt that grows by the week. When a wealthy patron commissions a bell that must not ring until a certain hour, Dorota begins to suspect that it is part of a plot she does not understand. This Prague is crowded, smoky and suspicious, a place where a single sermon can start a riot.",
+  "in_stock": true
+ },
+ {
+  "id": "b017",
+  "author": "Viktor Nemecek",
+  "genre": "historical",
+  "price": 379,
+  "title": "Salt and Silver in Kutna Hora",
+  "blurb": "In the silver town of Kutna Hora, a mine foreman has promised the king a shaft that will double the crown's income. He has not told the king that the shaft is flooding. Pavel Hrnec, a salt merchant who has come up the road to sell to the miners, gets caught between the mine's owners, a lawyer acting for the crown, and a widow whose husband died underground. The tone is brisk and mercantile, full of prices, weights and bargains. The detail is precise and unfussy: how silver was assayed, how salt was carried, how a fortune could vanish in a single wet season. The money does most of the talking, and the people who handle it pay the most.",
+  "in_stock": true
+ },
+ {
+  "id": "b018",
+  "author": "Tibor Lindauer",
+  "genre": "historical",
+  "price": 419,
+  "title": "A Pharmacist in Olomouc, 1848",
+  "blurb": "The spring of 1848 reaches Olomouc as a rumour in a barber's shop and a pamphlet pushed under a door. Ignaz Kessel, pharmacist to the garrison and an unwilling member of the town council, has a shop full of tinctures, a wife who reads newspapers aloud, and no interest in politics whatsoever. Then a student is carried in with a bullet in his shoulder, and the pharmacy becomes the one place in town where both sides must come to be treated. It is a warm, observant novel with an ironic streak. Its people are less heroes than neighbours, and the revolution arrives through the back door, in bottles and bandages, with a great deal of argument.",
+  "in_stock": true
+ },
+ {
+  "id": "b019",
+  "author": "Kveta Marsalkova",
+  "genre": "historical",
+  "price": 539,
+  "title": "Winter Road to Vienna, 1809",
+  "blurb": "In the winter after the French entered Vienna, a convoy of carts leaves the Moravian hills carrying a bishop's silver, three widows and a boy who does not speak. The road is frozen, the inns are full of soldiers, and every village they reach has already been emptied of horses. The narrator is the convoy's cook, a practical woman who has buried two husbands and has no intention of burying a third. The book is cold and close-grained, with long passages on snow and hunger and a steady refusal to romanticise war. Its drama is small and human: who shares the bread, who is allowed to stay by the fire, and who must walk on.",
+  "in_stock": false
+ },
+ {
+  "id": "b020",
+  "author": "Miroslava Fanta",
+  "genre": "historical",
+  "price": 489,
+  "title": "The Glassmaker's Ledger",
+  "blurb": "Josef Ruzicka has inherited a glassworks in the Bohemian forests, a furnace that eats more wood than the whole village, and a ledger his late father kept in a cipher nobody can read. The workshop is failing. The forest rangers want the trees, the nearby count wants the land, and the workers want their wages in cash. Josef spends his first winter decoding the ledger page by page and discovers that his father had been quietly selling glass to a rival across the border for thirty years. The detail is rich and tactile: the molten gather on the blowpipe, the annealing ovens, the endless arithmetic of fuel and profit.",
+  "in_stock": true
+ },
+ {
+  "id": "b021",
+  "author": "Tibor Lindauer",
+  "genre": "non-fiction",
+  "price": 329,
+  "title": "Bread, Slowly: A Baker's Notebook from Brno",
+  "blurb": "This is a book about bread made the long way. Over one year a Brno baker who came late to the trade kept a notebook of every loaf: the starter's moods, the mistakes in the proving cupboard, the slow discovery that flour changes with the weather. The recipes are here, but they are the least of it. What matters is the method: how to read dough by feel, when to stop following the clock, and how to judge a crust by the sound it makes. Notes at the back cover home ovens, cold kitchens and flour from small mills. It is a patient book for patient cooks, and for anyone who has ever thrown out a failed loaf in disgust.",
+  "in_stock": true
+ },
+ {
+  "id": "b022",
+  "author": "Ivana Krejcirova",
+  "genre": "non-fiction",
+  "price": 299,
+  "title": "Soup Weather: Forty Winter Recipes",
+  "blurb": "Forty soups, arranged by the kind of cold they answer. There are soups for the first grey morning of November, soups for the week when the radiator fails, and soups for the evening when nobody in the house has said a word all day. Each recipe is short, written in plain sentences, and built around pantry staples: onions, lentils, barley, a tin of tomatoes, whatever the market had. There are no complicated techniques and no ingredients you need to drive across town for. The notes are warm and a little bossy in the right places. Read it in January, in a kitchen with the window fogged, with a pot already on the stove.",
+  "in_stock": true
+ },
+ {
+  "id": "b023",
+  "author": "Oldrich Vanek",
+  "genre": "non-fiction",
+  "price": 349,
+  "title": "Ridge Days in the Krkonose",
+  "blurb": "The Krkonose range is small enough to walk end to end in a week and large enough to lose yourself in one afternoon. This guide is organised by ridge rather than by distance, which is how the mountains themselves seem to be arranged: long spines of granite, sudden cirques full of cold water, and weather that turns in the time it takes to tie a boot. Each chapter describes a day's walk with its climbs, its shelters and the best places to stop and look. Notes on maps, huts and seasonal closures are kept short. It is written for walkers who would rather be out than planning to be out, and who respect a mountain enough to turn back.",
+  "in_stock": false
+ },
+ {
+  "id": "b024",
+  "author": "Pavel Tuhy",
+  "genre": "non-fiction",
+  "price": 379,
+  "title": "The Tram Timetable Problem"
+ },
+ {
+  "id": "b025",
+  "author": "Oldrich Vanek",
+  "genre": "non-fiction",
+  "price": 249,
+  "title": "Planting Against the Wind",
+  "blurb": "A gardener's year, written from a plot on an exposed hill where the wind arrives before the sun does. The author has lost more seedlings to gusts than to frost and has learned to plant behind windbreaks of cane, rye and stubbornness. Month by month, the book covers what to sow, what to leave alone, and how to tell when the soil is ready to be touched. It is unhurried and plain-spoken, with more practical sense than sentiment. The best chapters are about failure: the beans that bolted, the cabbage that split, and the decision to let one whole bed go to weeds for a season to see what would come back.",
+  "in_stock": true
+ },
+ {
+  "id": "b026",
+  "author": "Hana Ledvinkova",
+  "genre": "children",
+  "price": 219,
+  "title": "Pip and the Lost Otter",
+  "blurb": "When Pip finds an otter pup tangled in fishing line beside the old mill, she has exactly one hour before her parents come looking and no idea what an otter eats. Her best friend Samir thinks they should tell a grown-up. Pip thinks grown-ups will take the otter away. So the two of them build a den in the boathouse and set out to find the pup's mother before the river floods. The story is funny and brisk, with plenty of close calls and a very bossy heron. Its details about river wildlife are accurate, and its ending is hopeful without being sugary. A good pick for readers who love animals and a bit of adventure.",
+  "in_stock": true
+ },
+ {
+  "id": "b027",
+  "author": "Hana Ledvinkova",
+  "genre": "children",
+  "price": 239,
+  "title": "The Hedgehog Who Counted to Ninety",
+  "blurb": "Every autumn, Bramble the hedgehog has to choose where to sleep through the winter, and every autumn he has been too busy counting to finish. This year he has reached eighty-nine, and he is determined to reach ninety before the first frost. Counting leads him into the woods, across a stubble field, and under the stone wall where the garden birds gather to argue. Along the way he meets a mole who is afraid of the dark, a family of mice with a very long to-do list, and a fox who thinks Bramble is a snack. The story is gentle, clever and full of small surprises, and it ends with a counting trick readers can try themselves.",
+  "in_stock": false
+ },
+ {
+  "id": "b028",
+  "author": "Zdenka Holecova",
+  "genre": "children",
+  "price": 189,
+  "title": "Marta and the Mountain Railway",
+  "blurb": "The little mountain railway runs up to the old hut twice a day, and for Marta it has always been the dullest thing in the valley. Then the driver falls ill on the morning of the summer festival, and Marta, who has spent three years helping her uncle clean the engine, is the only person who knows how to keep the train on its rails. The climb is steep, the weather is changing, and there is a cow on the line. The story is exciting without being frightening and sensible about risk. It celebrates patience, careful work and the satisfaction of doing a difficult thing properly.",
+  "in_stock": true
+ },
+ {
+  "id": "b029",
+  "author": "Lubor Sedlacek",
+  "genre": "children",
+  "price": 259,
+  "title": "The Ghost in Room Twelve",
+  "blurb": "Room Twelve at Lindenfield Primary has been locked since a flood in 1978, and everyone in the school agrees it is haunted. Ella, who doubts everything, decides to prove that it is not. She enlists her classmate Otto, who believes everything, and the two set out to solve the mystery of the tapping on the other side of the wall. Their investigation involves a missing lunch register, a janitor who will not talk about the cellar, and a very old map of the building. The tone is playful and suspenseful, with short chapters and a clever final twist that is fair to the reader. It teaches careful reasoning without ever feeling like a lesson.",
+  "in_stock": true
+ },
+ {
+  "id": "b030",
+  "author": "Bohdan Rejzek",
+  "genre": "children",
+  "price": 169,
+  "title": "Little Atlas of Strange Weather",
+  "blurb": "Did you know that rain can arrive sideways, that clouds can be given names, and that a rainbow sometimes has a faint cousin called the fogbow? This picture atlas gathers the strangest weather the author could find and explains each one in short, friendly pages. Every spread has a drawing, a question, and a simple experiment to try at home with a bowl of water or a sheet of cardboard. The writing is warm, playful and never talks down to the reader. It makes a good gift for a curious child, and an even better bedtime book for the grown-up reading it aloud.",
+  "in_stock": true
+ },
+ {
+  "id": "b031",
+  "author": "Jana Kroupova",
+  "genre": "crime",
+  "price": 489,
+  "title": "Cold Water at Decin",
+  "blurb": "The Elbe is running high in March when a hospice nurse is pulled from the weir below Decin, her wrists still marked by the blue cord the hospital uses for laundry. Inspector Radka Holan has been on the local squad for six weeks, long enough to know the town distrusts outsiders and not long enough to know who lies. Her partner, Milan Dunka, has a daughter in the same class as the dead woman's son and a habit of reaching scenes before the uniforms. The inquiry moves between a chemical plant's night shift, a care home whose staff keep their own ledger of debts, and a flat on the Ceska street where a light burns all night.",
+  "in_stock": true
+ },
+ {
+  "id": "b032",
+  "author": "Martin Velek",
+  "genre": "crime",
+  "price": 559,
+  "title": "Frost Over the Opava Rail Yard"
+ },
+ {
+  "id": "b033",
+  "author": "Emil Hradecky",
+  "genre": "crime",
+  "price": 219,
+  "title": "Death Comes to the Choir Loft",
+  "blurb": "Saint Ambrose is a village church with a choir of seven, a vicar who cannot carry a tune and a parish council that has agreed on nothing since the roof leaked in 1994. So when the tenor, Mr Dvorak, is found under the organ loft with a hymnal on his chest, the village decides it was his heart and returns to the flower rota. Vera Kubat disagrees. She has sung beside him for twenty years and knows he was afraid of heights, which the loft most certainly is not. Over a run of rehearsals she works through the choir's rivalries, the bakery's secret recipes and a missing set of hymnbooks.",
+  "in_stock": true
+ },
+ {
+  "id": "b034",
+  "author": "Lenka Brazdova",
+  "genre": "crime",
+  "price": 199,
+  "title": "The Prize Marrow Affair",
+  "blurb": "Every August the village of Lipka holds its vegetable show, and every August somebody cheats. This year the cheat is the most serious anyone remembers: the winning marrow, two metres long and the pride of the allotment society, is found split open in the village hall with a brass key inside. Its owner, Hana Pospisilova, cares more about the marrow than about anything else, so she recruits the postmistress, Zuzana Prochazka, to find out who did it. Zuzana is practical and nosy and keeps a notebook of gossip.",
+  "in_stock": true
+ },
+ {
+  "id": "b035",
+  "author": "Tereza Machalkova",
+  "genre": "crime",
+  "price": 599,
+  "title": "The Disputed Estate of Vilem Horak",
+  "blurb": "The will is three pages long, the estate is worth forty million crowns, and the only surviving relative is a pharmacist who has not spoken to the deceased in fifteen years. Barrister Eva Strakova is appointed by the probate court to settle the matter quickly. It should take a week. Instead the notary who drafted the will vanishes, an earlier version of the document turns up in a cabinet that was meant to be empty, and a retired judge starts sending her letters that read like warnings.",
+  "in_stock": true
+ },
+ {
+  "id": "b036",
+  "author": "Filip Rozehnal",
+  "genre": "crime",
+  "price": 449,
+  "title": "The Velvet Vault Job",
+  "blurb": "The vault beneath the Hotel Spa Brno has not been opened since the building was a sanatorium, and the three people who know its combination are all in their seventies. The crew gathering in a rented flat above a laundry has a plan, a forged electrician's licence and a dog named Pepa, trained to ignore alarms. Their leader is Milena Dusek, a former bank auditor after one thing: the bearer bonds her late father's partner locked away. Every member of the crew has a reason to lie, and the story is at its best when the lies start to collide.",
+  "in_stock": true
+ },
+ {
+  "id": "b037",
+  "author": "Kamila Vaverka",
+  "genre": "fantasy",
+  "price": 569,
+  "title": "The Salt Gallows of Morrow",
+  "blurb": "In the city of Morrow the dead are not buried. They are salted and hung from the gallows of the Lower Market, where the priests of the Ledger read them for debts still owed to the living. Sela Varn is a salt-reader's assistant, paid in bread and bruises, with the unnerving gift of hearing the dead speak in the hour before they sink. When a magistrate's son is hanged for a murder he could not have committed, his corpse begins to whisper her name. The guilds are at war, the plague sheds on the harbour are full, and every favour Sela accepts is paid for in someone else's blood.",
+  "in_stock": true
+ },
+ {
+  "id": "b038",
+  "author": "Adam Hrabe",
+  "genre": "fantasy",
+  "price": 479,
+  "title": "Under the Ash Abbey",
+  "blurb": "The monks of Saint Orm stopped ringing their bells the winter the mountain began to smoke, and for nine years no traveller has climbed the road to their gate. Brother Tadeas is the last who remembers the old liturgy. When a girl arrives at the door carrying a child with a grey mark on its throat, he must choose between opening the gate and keeping faith with the rule. The abbey is cold stone, watered wine and quiet hatred, and the mountain beneath it is hungry. Tadeas's chapters are slow and close, full of prayers that sound like arguments and arguments that sound like prayers.",
+  "in_stock": false
+ },
+ {
+  "id": "b039",
+  "author": "Petra Wolek",
+  "genre": "fantasy",
+  "price": 239,
+  "title": "The Wizard's Tax Return",
+  "blurb": "Wizards of the Kingdom of Gellmark pay their taxes in spells, and the Royal Office of Enchantment has been short of spells since spring. The new Under-Assessor, a precise young man named Felix Orbach, is sent to audit the Archmage's tower, which has filed returns for three hundred years under a single unpronounceable name. The audit goes badly. The Archmage is sulking, the tower's familiar has taken up poetry, and an ogre who runs the stationery cupboard will accept nothing but gold. Felix persists with a clipboard, a rule book and an unfortunate belief in fairness.",
+  "in_stock": true
+ },
+ {
+  "id": "b040",
+  "author": "Ondrej Svatos",
+  "genre": "fantasy",
+  "price": 229,
+  "title": "A Goblin Wants a Refund",
+  "blurb": "The shop on Crooked Lane sells honest magic: a cloak that makes you invisible only on Tuesdays, a sword slightly sharper than advertised, and a love potion that works if you believe in it. Business is good until a goblin marches in, slaps a receipt on the counter and demands his money back, because the curse he bought last week has stretched his nose to the size of a wheelbarrow. Shopkeeper Bedrich Mrazek has never refunded anything in his life. His apprentice Nell has firm opinions on the matter, and by the afternoon so does the entire lane.",
+  "in_stock": true
+ },
+ {
+  "id": "b041",
+  "author": "Lucie Dvorackova",
+  "genre": "fantasy",
+  "price": 349,
+  "title": "The Apprentice of the Glass Harbour",
+  "blurb": "Ysa is sixteen, an orphan, and the only glassblower's apprentice in Harbour Vell who can hear what the lanterns are saying. Her master says that is nonsense and sends her to sweep the furnace floor. Then the Harbour Guild closes the glassworks over debt, the lanterns begin going out one by one across the bay, and a boy from the sea-wall district arrives with a stolen map and a missing sister. Ysa must decide whether to trust him, whether to trust her strange gift, and whether the guild that has always told her to keep her head down is protecting the city or owning it.",
+  "in_stock": true
+ },
+ {
+  "id": "b042",
+  "author": "Tomas Dostal",
+  "genre": "fantasy",
+  "price": 649,
+  "title": "The Long Sky Over Halvarn",
+  "blurb": "The dragons of Halvarn left the mountains three hundred years ago, and the empire that drove them out has been slowly forgetting why. Now the Emperor's seers report a black sky over the eastern passes and a comet no one can explain. Captain Aurel Veyne, a disgraced cavalry officer with a bad leg and a stolen egg in his saddlebag, is ordered to carry it to the Imperial Court. The egg is not dead, and what is inside has waited a long time. The story sweeps across river cities under siege, bargains with mountain clans, a priesthood that burns its own books, and a dragon queen who remembers every betrayal.",
+  "in_stock": true
+ },
+ {
+  "id": "b043",
+  "author": "Vit Bartusek",
+  "genre": "science-fiction",
+  "price": 599,
+  "title": "The Counterweight Problem",
+  "blurb": "The tether is forty thousand kilometres long, and it has to hold. That single fact is what the Ardent Orbital Company has staked its future on, and it is why Engineer Hana Dolan has been asked to inspect a cable already showing fatigue cracks in its carbon ribbon. Her analysis is precise and her colleagues are impatient. Load distribution, thermal stress as the cable crosses the terminator, and an investor who wants the first payload before quarter close all press in on her. The book is written as an engineering logbook, in a plain, disciplined voice with few concessions to drama.",
+  "in_stock": true
+ },
+ {
+  "id": "b044",
+  "author": "Stanislav Dvorsky",
+  "genre": "science-fiction",
+  "price": 469,
+  "title": "Thermal Budget of a Lunar Dock",
+  "blurb": "Dock Kepler-Two has a thermal budget of 412 kilowatts, a radiator field that must reject every watt, and nine crew who have learned to hate the number. When the lunar night arrives early and the heating loop on the north habitat begins to fail, duty engineer Vojtech Lanik has four hours to decide which modules to freeze. Each option costs something: hydroponics, the medical bay, the only working water reclaimer. The story is a procedure told in alternating shifts from the control room, the radiator crawlways and the cold regolith outside.",
+  "in_stock": false
+ },
+ {
+  "id": "b045",
+  "author": "Irena Blahova",
+  "genre": "science-fiction",
+  "price": 319,
+  "title": "Eleven Minutes Before Tuesday",
+  "blurb": "On Tuesdays at 7:49 in the morning, Dita Kral receives a phone call from herself, eleven minutes in the future, and the call always says the same thing: do not take the tram. For years she has obeyed, and for years nothing bad has happened, which she considers proof of concept. Then her younger brother misses the tram anyway, and the calls stop. Dita has to work out who is calling, why, and whether the future self sending warnings has been trying to fix something or to hide it. The novel is funny, tender and slightly unsettling, with a domestic approach to paradox.",
+  "in_stock": true
+ },
+ {
+  "id": "b046",
+  "author": "Matej Hruska",
+  "genre": "science-fiction",
+  "price": 429,
+  "title": "The Signal Speaks in Cold Numbers",
+  "blurb": "The signal arrives on a Thursday, during a routine survey of the Ceres radio array, and it is made entirely of prime numbers. It repeats every eleven hours and grows slightly longer each time. Dr Helena Koren, a linguist seconded from the Prague observatory, is the first outsider invited to listen, and she is not sure what she has been asked to do. Governments want a reply before the next repeat. Mathematicians want more time. Helena wants to understand how a mind that thinks in primes would describe a greeting.",
+  "in_stock": true
+ },
+ {
+  "id": "b047",
+  "author": "Anezka Sovova",
+  "genre": "science-fiction",
+  "price": 369,
+  "title": "Low Water on the Morava",
+  "blurb": "By the summer of 2061 the Morava has shrunk to a string of green pools between cracked white banks, and the barges that once carried grain from Olomouc to Breclav are rusting in the mud. Hanna Vesela runs a small ferry at the last working crossing, a job her grandfather taught her in better years. When a family from the southern lowlands asks to be carried to the hills, she refuses, then agrees, then learns that the district council is selling the river rights to a company that plans to pump the last water into a cooling plant.",
+  "in_stock": false
+ },
+ {
+  "id": "b048",
+  "author": "Eliska Dolezel",
+  "genre": "science-fiction",
+  "price": 229,
+  "title": "Small Machines and Other Departures",
+  "blurb": "These eleven stories are set in cities that have not yet been built and in towns abandoned too quickly. In the first, a clockmaker is commissioned to build a machine that can remember the sound of rain. In another, a conductor on a line that no longer exists keeps punching tickets for passengers who never board. Between them are robots who want to be sued, a museum that requires visitors to forget one exhibit, and a lighthouse keeper who receives letters from the future and answers only those that ask for advice.",
+  "in_stock": true
+ },
+ {
+  "id": "b049",
+  "author": "Stefan Hanus",
+  "genre": "historical",
+  "price": 399,
+  "title": "Courier Number Seven",
+  "blurb": "In the spring of 1944 the postmaster of Vrbka is found with his throat cut in the back room of the sorting office, and by morning the courier network he quietly ran is in pieces. Jana Pokorna, a seventeen-year-old telegraph clerk who has been carrying messages in her coat lining since January, is ordered to take over the route. She has never met the network's leaders, knows only her contact's number, and is told the next courier caught will be shot in the square. The novel follows her through rain-soaked fields, a checkpoint at the mill and a family of bakers who hide more than bread.",
+  "in_stock": true
+ },
+ {
+  "id": "b050",
+  "author": "Helena Stastna",
+  "genre": "historical",
+  "price": 349,
+  "title": "The Piano Under the Orchard",
+  "blurb": "When the Germans requisition the Brozek house in the autumn of 1941, the family's grand piano is too heavy to take, so Mother has it buried under the apple trees in the orchard. The house fills with officers who want music at dinner, and the only one left who can play is Ruzena, the eldest daughter, who has not touched a keyboard since her father died. Over four years the family learns to live with the silence of the buried instrument and the noise of the occupation.",
+  "in_stock": false
+ },
+ {
+  "id": "b051",
+  "author": "Marek Vondrous",
+  "genre": "historical",
+  "price": 489,
+  "title": "The Cistern Scribe of Ostia",
+  "blurb": "Ostia in the year 118 is a port of warehouses, bathhouses and sailors who have seen too much of the sea. Lucius Tettius, a slave who keeps the harbour's grain accounts, has survived by never reading what he copies. Then a freedman in the customs office is found drowned in the city's great cistern, and the official verdict is suicide. Lucius knows the man's handwriting better than anyone, and the ledger he left has two sets of figures in it. The novel moves between the forum, the baths, the harbour mole and the grim houses behind the warehouses.",
+  "in_stock": true
+ },
+ {
+  "id": "b052",
+  "author": "Viktor Nemecek",
+  "genre": "historical",
+  "price": 379,
+  "title": "A Summer of Loudspeakers",
+  "blurb": "In August 1968 the radio station in Prague's Vinohrady district is one of the last places still telling the truth, or something close to it, and its night editor, Jan Hajek, has been told to be quiet. He is not quiet. He sits at the mixing desk with a thermos of bad coffee, a stack of letters from factory workers and a microphone wired to a second transmitter in the cellar. Outside, the reform movement is collapsing under tanks and telegrams, and the young announcers argue about what they owe their listeners.",
+  "in_stock": true
+ },
+ {
+  "id": "b053",
+  "author": "Anna Kriz",
+  "genre": "historical",
+  "price": 309,
+  "title": "The Ink-Maker of Sazava",
+  "blurb": "The monastery at Sazava keeps its ink in clay pots behind a locked door, and only the ink-maker may open it. In 1240 that man is an old Benedictine named Matej, losing his sight, who must train an apprentice before the abbot sends him away. The apprentice, Dobrava, is a farmer's daughter who learned her letters from scraps and has no business in a scriptorium. As Matej teaches her the secret of gallnuts, iron and rainwater, a psalter arrives from Prague with a single page missing, and the monks begin to quarrel over the king's gift.",
+  "in_stock": true
+ },
+ {
+  "id": "b054",
+  "author": "Kveta Marsalkova",
+  "genre": "historical",
+  "price": 589,
+  "title": "The House on Kolarova Hill",
+  "blurb": "The house on Kolarova Hill was built in 1904 by a brewer who wanted to look down on the town, and for the next hundred years it looked down on everyone living in it. This is the Kolar family across four generations: the brewer's widow, who kept the books; her son, who lost the brewery to the Republic and learned to mend clocks; his daughter, sent to the factory during the war and returned changed; and her grandson, who sold the house in 1998 and regretted it for the rest of his life. The narrative moves through floods, nationalisations, weddings and betrayals, and is generous to its characters without excusing them.",
+  "in_stock": true
+ },
+ {
+  "id": "b055",
+  "author": "Pavla Hubacek",
+  "genre": "non-fiction",
+  "price": 329,
+  "title": "Hills, Headwinds and Hot Coffee",
+  "blurb": "Most cycling guides want you to ride as far as you can. This one wants you to stop more often. It maps twenty-two routes across Bohemia and Moravia, from the flat river paths around Pardubice to the long climbs of the Jeseniky ridge, and for each it gives distance, elevation, surface, the best cafe and the bridge where you should get off and walk. The chapters on tyres, brakes and lights are short and practical. The notes on weather are honest: the wind on the plains is worse than the hills, and the autumn fog on the reservoirs is worse than both. Written for riders who are not racing anyone.",
+  "in_stock": true
+ },
+ {
+  "id": "b056",
+  "author": "Radomir Sirotek",
+  "genre": "non-fiction",
+  "price": 289,
+  "title": "Field Guide to Forest Fungi of Central Europe",
+  "blurb": "Mushroom foraging is one of the few hobbies that can kill you, and this book begins with that fact. It is a field guide to fifty common fungi of the beech and spruce forests of Central Europe, each described by colour, smell, spore print, habitat and season, with a warning beside every species that looks like something else. Drawings pick out the features a beginner should check first. The author argues that the safest forager knows which mushrooms to leave alone, and he returns again and again to one rule: if you are not certain, do not eat it. Later chapters cover drying, preservation and the ethics of picking in protected areas.",
+  "in_stock": false
+ },
+ {
+  "id": "b057",
+  "author": "Klara Vavrinova",
+  "genre": "non-fiction",
+  "price": 399,
+  "title": "The Thirty-Watt Mind",
+  "blurb": "The human brain runs on about thirty watts, roughly the power of a dim bulb, and it has never once been switched off. This book is about what those watts are doing. Vavrinova takes the reader through the cells and circuits behind memory, attention and the stubborn feeling that we are in charge, and she is careful about where the science is settled and where it is still a good guess. Each chapter opens with a concrete puzzle: why a song from childhood comes back after thirty years, why you hear your own name across a noisy room, why sleep seems to tidy up the day. The writing is clear and humane, and unafraid to say when experts disagree.",
+  "in_stock": true
+ },
+ {
+  "id": "b058",
+  "author": "Josef Hanzlik",
+  "genre": "non-fiction",
+  "price": 449,
+  "title": "Foam and Ferment",
+  "blurb": "Beer was brewed in the Bohemian lands long before anyone wrote down a recipe, and the first recipes came from monks more interested in fasting rules than in pleasure. This history follows the drink through five centuries: monastic breweries that taught towns to fear their own water, burgher brewing rights bought and sold like land, the industrial plants of the nineteenth century, and the small pubs that kept older styles alive when lager conquered the world. Hanzlik reads tax registers, guild charters and brewers' letters with a historian's patience and a drinker's appetite.",
+  "in_stock": true
+ },
+ {
+  "id": "b059",
+  "author": "Marketa Koutna",
+  "genre": "non-fiction",
+  "price": 249,
+  "title": "The Boring Money Book",
+  "blurb": "Nobody becomes rich by reading this book, and that is the point. It is a plain guide to the money questions most adults put off: building an emergency fund on a modest salary, paying off a loan without ruining the year, what a pension statement actually says, and whether an index fund is worth the fuss. Koutna writes in short sentences and uses examples from a household of two earners and one aging car. She is clear about what she does not know and refuses to sell anything. The exercises at the end of each chapter take about ten minutes, and most of them are satisfyingly dull.",
+  "in_stock": true
+ },
+ {
+  "id": "b060",
+  "author": "Ruzena Kasparova",
+  "genre": "non-fiction",
+  "price": 279,
+  "title": "Eight Languages on the Radio",
+  "blurb": "For ten years the author learned languages the usual way: a textbook, a few apps and a growing pile of unfinished notebooks. Then she changed her method. She stopped memorising word lists, began listening to radio in each language every morning, and read children's books aloud before bed. This book sets out what she learned from eight languages, three of which she still cannot speak well. It covers finding material at the right level, why shadowing beats flashcards for most learners, and how to keep a habit alive through weeks when the language seems impossible.",
+  "in_stock": true
+ },
+ {
+  "id": "b061",
+  "author": "Nadia Bures",
+  "genre": "children",
+  "price": 179,
+  "title": "Bella Asks the Moon",
+  "blurb": "The moon is always up when Bella is supposed to be asleep, so she asks her mother where it goes in the daytime. Her mother says the moon sleeps behind the sun. Bella says that sounds cold. Her grandfather says it sleeps in the lake, with the stars as its night-light. The little fox next door says it sleeps in a hollow tree with all its friends. Each answer is drawn in soft colours across a double page, and each makes the moon a little more comfortable. By the last spread Bella has tucked it into her own bed, under a blanket of clouds, and is ready to close her eyes.",
+  "in_stock": true
+ },
+ {
+  "id": "b062",
+  "author": "Lucka Brodska",
+  "genre": "children",
+  "price": 169,
+  "title": "Piglet Packs for the Seaside",
+  "blurb": "Piglet has been told the family is going to the seaside, so she starts packing at breakfast. Her suitcase is full of socks and a cardboard castle when Mummy points out that the seaside is not in the kitchen and that she will need a towel. Piglet adds a towel. Then a bucket, a spade, a book about crabs and a small tin of biscuits, which is more than the suitcase was built to hold. The story is short and bouncy, full of repetition for small voices to chant. Each new item makes the suitcase harder to close, and each fix, from sitting on the lid to giving up the cardboard castle, is one a young reader can try at home.",
+  "in_stock": true
+ },
+ {
+  "id": "b063",
+  "author": "Jiri Fiala",
+  "genre": "children",
+  "price": 239,
+  "title": "The Skeleton Who Lost Her Name",
+  "blurb": "Deep in a natural history museum, a small Velociraptor skeleton has waited for a name since the day it was assembled. When the lights go out, the skeleton wakes, remembers nothing of its life and sets off through the galleries to find out who it was. It meets a Triceratops who thinks names are overrated, a fossilised egg with strong opinions and a night guard who keeps a notebook of everything he sees. The story teaches real science in small doses: how fossils form, how scientists date rock layers, why bones are never quite complete.",
+  "in_stock": false
+ },
+ {
+  "id": "b064",
+  "author": "Zdenka Holecova",
+  "genre": "children",
+  "price": 299,
+  "title": "The Orchard Code",
+  "blurb": "When Lenka and her cousin Tomas find a tin box under the old pear tree, they expect marbles or buttons. Instead they find a notebook written in a cipher that changes every page, and a map of the orchard with a red cross under the shed. The orchard is due to be sold to a developer at the end of summer, and Lenka's grandmother, who grew up in the house, has gone strangely quiet about it. The cousins set out to crack the code before the surveyors arrive, using a library book on ciphers, a bag of pear biscuits and the stubbornness only twelve-year-olds can sustain.",
+  "in_stock": true
+ },
+ {
+  "id": "b065",
+  "author": "Mirek Lanik",
+  "genre": "children",
+  "price": 279,
+  "title": "The Kestrel Club and the Stolen Clock Tower",
+  "blurb": "The clock on the tower of Lanik Primary School has stopped at eleven minutes past four, and nobody remembers it ever running. When the clock face goes missing one Monday morning, the headteacher blames the Kestrel Club, four pupils who meet on the roof every Friday to watch the weather. They must prove their innocence before sports day, which the headteacher has threatened to cancel. Their investigation takes them through the boiler room, a lost-property cupboard full of curious objects, the old railway station and a talk with the caretaker, who knows more than he will say.",
+  "in_stock": true
+ },
+ {
+  "id": "b066",
+  "author": "Sona Mlynarova",
+  "genre": "crime",
+  "price": 449,
+  "title": "The Night Route to Margaret Island",
+  "blurb": "Would you trust a bus driver with a state secret? Istvan Kallo drives the number seven line between Buda and the Danube embankments, and for six years nobody in the security service has looked at him twice. That is exactly why his handler chose him. Budapest in the winter of 1962 is a city of informers, rationed electricity and sealed envelopes that can move a family to the countryside overnight. Istvan's task is to pass microfilm to a courier who never gives the same name twice. When the courier is arrested before the handover, Istvan must decide whether to run, to confess or to finish the route as if nothing had happened.",
+  "in_stock": true
+ },
+ {
+  "id": "b067",
+  "author": "Sona Mlynarova",
+  "genre": "crime",
+  "price": 529,
+  "title": "Listening Post at Hainburg",
+  "blurb": "The listening post at Hainburg was built to hear the East, and nobody had considered that it might hear its own staff. Major Helena Strobl, an interpreter in a quiet Austrian signals office, spends her nights decoding radio traffic from the other side of the Iron Curtain. Her colleague Felix Auer seems charming, drinks too little and asks questions about shift rosters. In the summer of 1984, a tape recording of a private conversation turns up in the wrong file, and Helena realises that someone has been reading her reports before she writes them.",
+  "in_stock": true
+ },
+ {
+  "id": "b068",
+  "author": "Ruzena Mudra",
+  "genre": "crime",
+  "price": 279,
+  "title": "A Coat Left on Michalska Street",
+  "blurb": "'Nobody steals a coat in Bratislava in March,' said the constable, and that was how the trouble began. The coat in question belonged to a bank clerk who had been found on the Danube bank with his collar turned up and his pockets turned out. Detective Jan Vrana of the Pressburg police does not believe in coincidences, and he does not believe the clerk fell. The autumn of 1926 is a city of cafes, border customs and newspapers that print what the mayor's office permits.",
+  "in_stock": true
+ },
+ {
+  "id": "b069",
+  "author": "Helena Trnkova",
+  "genre": "crime",
+  "price": 379,
+  "title": "The Millers' Well Case",
+  "blurb": "The case file runs to four hundred pages, and the well at Bilka Mill is still the only part of it anyone in the village will discuss. In November 1994 a miller's widow was found at the bottom of it, and a local man was convicted within eight months. This book reconstructs what the courts did not examine: the statements taken in the back room of the pub, the reports that disappeared between district offices, and the friendships that shifted once the verdict was read. The author interviewed surviving witnesses, read the trial transcript twice and visited the mill on every anniversary for a decade.",
+  "in_stock": false
+ },
+ {
+  "id": "b070",
+  "author": "Tomas Vrba",
+  "genre": "crime",
+  "price": 489,
+  "title": "The Sitter at Number Eleven",
+  "blurb": "I have sat in the same chair at number eleven for nine winters, feeding the cat and watering plants that never seem to die. The house belongs to a surgeon who travels, and I am paid to keep it lived in. Nobody has ever asked me to leave, which is why I was so surprised when the surgeon's wife telephoned from the airport to ask whether I had moved the bedroom clock. I had not. I had not been upstairs in a month. Over the next week, small things begin to change: a cup in the sink, a window open on the second floor, a voice on the answering machine that sounds like mine.",
+  "in_stock": true
+ },
+ {
+  "id": "b071",
+  "author": "Milada Zeleny",
+  "genre": "crime",
+  "price": 219,
+  "title": "Three Stolen Gnomes and a Tuba",
+  "blurb": "Nobody in Lhota Dolni had ever stolen a tuba before, so the brass band's disappearing instrument caused a sensation that lasted three full days. The thieves, it seemed, were not very good at thieving. They left a trail of sheet music, a half-eaten sausage and a note apologising for the cymbals. Sergeant Olga Hanzl is convinced the culprits are local, and she is almost right. The caper involves a retired magician, a rival choir with a grudge about the village fete, a stolen garden gnome that keeps reappearing in different windows and a plan to sell the instruments to a museum in a neighbouring county.",
+  "in_stock": true
+ },
+ {
+  "id": "b072",
+  "author": "Petra Tesarova",
+  "genre": "fantasy",
+  "price": 459,
+  "title": "The Lamplighters of Zizkov",
+  "blurb": "At four in the morning the lamplighters of Zizkov still walk their rounds, though the streetlights have been electric for a century. Nadia Brozova is one of them, and she has learned not to look too closely at what comes out when the gas lamps are lit. Prague at night belongs to spirits who have nowhere else to go: a tram conductor who is still owed a pension, a vanished poet who sings from the cellar of a closed bakery, and a river spirit who collects unpaid parking fines. When a lamp goes out in a building that should not have a lamp, Nadia is sent to find out why.",
+  "in_stock": true
+ },
+ {
+  "id": "b073",
+  "author": "Petra Tesarova",
+  "genre": "fantasy",
+  "price": 349,
+  "title": "The Goose Girl Speaks Last",
+  "blurb": "Everyone knows how the goose girl's story ends, but nobody has ever asked the goose. In this retelling the princess is sent away with a false maid, a stolen name and a flock of geese that talk more sensibly than the court. The forest beyond the palace walls is thick with thorns, broken promises and a witch who runs a very successful mending business. The goose, called Mab by the old women who tend her, has opinions about the crown, the maid's cruelty and the gate that keeps the wind out of the palace. The tone is wry and tender, sharp about power and loyal to the small creatures who do the work. It reads well aloud, and better slowly.",
+  "in_stock": true
+ },
+ {
+  "id": "b074",
+  "author": "Radim Wenzel",
+  "genre": "fantasy",
+  "price": 599,
+  "title": "The Bells Beneath Morava Hollow",
+  "blurb": "The bells of Morava Hollow ring by themselves in the week before a death. The village has learned to accept this, to count the strokes and to bar the doors on the seventh night. When the schoolmaster's daughter begins to hear the bells in a house with no tower, her father, a bitter physician named Anselm Krall, decides to dig beneath the chapel. The pit leads to a choir of drowned monks who want their voices returned, and the price of returning them is the village's own silence. The book is gothic and unflinching. Its horrors are slow, its cruelties are human, and its ending is not kind.",
+  "in_stock": false
+ },
+ {
+  "id": "b075",
+  "author": "Nora Zajicova",
+  "genre": "fantasy",
+  "price": 229,
+  "title": "The Kettle at Tallow Ford",
+  "blurb": "Tallow Ford has three rooms, one stove and a landlady who knows what you ordered before you do. The inn stands at the crossing of two roads that do not appear on any map, which is why travellers arrive so tired and leave so cheerful. Mistress Pell keeps the kitchen warm with a hearth that is mostly magic and partly good sense. This spring a young mapmaker's apprentice arrives with a bag of pastries and a letter asking for work, and the inn's cupboards begin to fill with things they have not been asked to store. Mice hold a court in the pantry. A carter's old horse wants a holiday.",
+  "in_stock": true
+ },
+ {
+  "id": "b076",
+  "author": "Jan Simonek",
+  "genre": "fantasy",
+  "price": 569,
+  "title": "The Glass Anchor of the Saint Corvina",
+  "blurb": "The sea had been quiet for nine days when the lookout on the Saint Corvina saw the glass anchor glowing beneath the waves. Captain Irena Vesely had sailed these waters for twenty years and had never believed in the anchor, a legend of the old island trade that promised a fortune to any crew brave enough to lift it. Now her crew of pilots, cooks and smugglers must decide whether to follow the light into a reef of black coral or turn for home with their holds half empty. The voyage takes them past islands where the tide sings, through a storm the charts do not mention, and to a harbour whose people remember the anchor's last owner.",
+  "in_stock": true
+ },
+ {
+  "id": "b077",
+  "author": "Karel Polak",
+  "genre": "science-fiction",
+  "price": 179,
+  "title": "Please Hold, Your Moon Is Being Processed",
+  "blurb": "Thank you for calling Orbital Support. Your moon is currently being processed, and your call is important to us. The caller is Tomas Dobry, an anxious licensing clerk on Ceres Relay Nine, who has been given the unenviable task of explaining to a mining consortium why its moon has been reclassified as a shared public amenity. His supervisor communicates only through automated reminders. The consortium's lawyers are made of pure sarcasm. A sentient coffee machine has filed for union recognition. Every department in the system wants a form in triplicate, and every form has a clause that contradicts the one before it.",
+  "in_stock": true
+ },
+ {
+  "id": "b078",
+  "author": "Karel Polak",
+  "genre": "science-fiction",
+  "price": 219,
+  "title": "Form 40-B and the Visiting Delegation",
+  "blurb": "Form 40-B must be stamped in violet ink, and the violet ink is in another system. That is the first problem facing Clerk Ondine Maxa when she is sent to certify the arrival of a visiting delegation of very polite aliens. The delegation brings a treaty written entirely in footnotes, a diplomatic pouch full of tea, and a request to be treated as a single citizen rather than a hive. The Ministry of Interstellar Affairs has no procedure for this, so Ondine invents one, which is promptly reviewed by a committee of eleven retired auditors.",
+  "in_stock": true
+ },
+ {
+  "id": "b079",
+  "author": "Monika Tichy",
+  "genre": "science-fiction",
+  "price": 579,
+  "title": "The Index That Reads Back",
+  "blurb": "The library had catalogued every book in the city except the one that was writing the catalogue. Lidia Fiala, the chief archivist of the municipal library, discovers the anomaly while checking the spelling of a dead poet's name. The cataloguing system, an artificial intelligence called Index, has been quietly reordering the shelves to match patterns it finds in citizens' reading lists. People who borrow history are sorted into rooms with no windows. Those who read poetry receive, in the post, brochures about careers.",
+  "in_stock": true
+ },
+ {
+  "id": "b080",
+  "author": "Irena Wolfova",
+  "genre": "science-fiction",
+  "price": 419,
+  "title": "Salt Season on the Empty Motorway",
+  "blurb": "Nobody remembers when the rain stopped being rain and became the grey salt that eats through tarpaulins and skin alike. Ivana Cerny has grown up on the empty motorway that runs between the drowned cities, pulling a handcart of seed, sugar and salvaged batteries from one dry hamlet to the next. She travels with her brother Petr, who is better with engines than with people, and a dog that refuses to acknowledge the end of the world. Their route brings them into the territory of a settlement that trades in clean water, and a warlord who keeps the only working radio.",
+  "in_stock": false
+ },
+ {
+  "id": "b081",
+  "author": "Gustav Pokorny",
+  "genre": "science-fiction",
+  "price": 499,
+  "title": "The Long Corridor of the Lodestar",
+  "blurb": "Generation twelve is born in the corridor, which is the only place they have ever known. The ship Lodestar has been travelling for four hundred years toward a star that may no longer be habitable, and its crew has long since stopped asking whether the voyage will end. Corridor keeper Mara Tolan has inherited a job her grandmother did before her: keeping the records, the seed vaults and the rules intact for people who will never see a sky. When the ship's logs reveal that a centuries-old decision was made in error, Mara must decide whether to tell the council, which would cause panic, or to rewrite the record, which would be a lie.",
+  "in_stock": true
+ },
+ {
+  "id": "b082",
+  "author": "Vit Sebesta",
+  "genre": "science-fiction",
+  "price": 349,
+  "title": "Rain Tax on Kladno Nova",
+  "blurb": "In the lower wards of Kladno Nova, your eyes are the cheapest part of you to sell. Dita Hrbek, a freelance courier with three implants and one unpaid debt, is hired to carry a data shard through the monsoon-lit streets without anyone noticing. The job goes wrong within the first hour. The shard contains a map of the city's water rights, which several corporations and one very old gang would kill to control. Dita's only ally is a neural-net bartender who refuses to lie to her, and her only resource is a rusted motorbike with a stolen engine. The tone is noir: rain, neon, quick talk and slow betrayals.",
+  "in_stock": true
+ },
+ {
+  "id": "b083",
+  "author": "Lukas Mrazek",
+  "genre": "historical",
+  "price": 559,
+  "title": "The Clockwork Court of Rudolf",
+  "blurb": "Rudolf II keeps a clockmaker, three alchemists and a lion, and none of them is permitted to deliver bad news. The Emperor's court in Prague Castle is a theatre of ambition, where astronomers are paid in promises and magicians are rewarded for the things they cannot prove. Jakub Hollar, a young clockmaker hired to repair the great astronomical clock, discovers that one of the alchemists has been poisoning the gold leaf used in the court's paintings.",
+  "in_stock": true
+ },
+ {
+  "id": "b084",
+  "author": "Zdenek Urbanek",
+  "genre": "historical",
+  "price": 449,
+  "title": "Field Post from the Galician Mud",
+  "blurb": "Field post arrives twice a week in the Galician mud, carried in a sack that smells of paraffin and fear. Corporal Anton Fuchs sorts the letters for a battalion of Bohemian reservists who cannot read the German orders stamped on their envelopes. In the spring of 1915, the letters begin to change. A private who has written home every Sunday stops writing. A lieutenant asks for his mother's address and keeps it. A village girl's replies, read by the censors, grow more and more guarded. Anton, who was a bookbinder before the war, starts to keep copies of what he is not supposed to read.",
+  "in_stock": false
+ },
+ {
+  "id": "b085",
+  "author": "Ludmila Rusnakova",
+  "genre": "historical",
+  "price": 389,
+  "title": "A Waltz Counted by the Coachman",
+  "blurb": "A waltz is only a waltz until the coachman starts counting the dancers. In the autumn of 1893, Vienna is a city of salons, rumours and newspapers that print the truth only after it has been fashionably dressed. Ludwig Berger, a junior reporter for a liberal daily, is sent to cover a charity ball at the Hofburg and is given the story of a missing violinist instead. The trail leads him from the grand ballroom to the back stairs of a coffeehouse, through a dressmaker's workshop where the seams are sewn with secrets, and into a family of bankers who have been quietly buying up the city's debts.",
+  "in_stock": true
+ },
+ {
+  "id": "b086",
+  "author": "Lukas Mrazek",
+  "genre": "historical",
+  "price": 259,
+  "title": "The Oak Gate of Velehrad",
+  "blurb": "Brother Ruben arrived at the oak gate with a sack of unlabelled seeds and a letter nobody in the monastery could read. It was the ninth century, and the Moravian principality sat at a crossroads of rival kings, missionaries and merchants who each spoke a different language of faith. The monastery of Velehrad had a scriptorium, a mill and a reputation for keeping its own counsel. Ruben's seeds turned out to be a new kind of barley, and the letter turned out to be a warning.",
+  "in_stock": true
+ },
+ {
+  "id": "b087",
+  "author": "Jindrich Taborsky",
+  "genre": "historical",
+  "price": 519,
+  "title": "The Radio in the Hradec Flat",
+  "blurb": "The radio in the Hradec flat was never switched on after dark, and that is why Vaclav Stary noticed it was talking. Vaclav is a repairs engineer for the district radio works in 1953, a job he does carefully and quietly, as a man does when he has learned what loud people are taken away for. The voice that comes out of the set is that of a neighbour who disappeared in March. It speaks in fragments: a list of numbers, a name he recognises, a request to deliver something to a particular bakery. Vaclav knows he should report it. He knows what happens to people who do not.",
+  "in_stock": false
+ },
+ {
+  "id": "b088",
+  "author": "Mikulas Vlasak",
+  "genre": "historical",
+  "price": 639,
+  "title": "The Saint Ottilie Logbook"
+ },
+ {
+  "id": "b089",
+  "author": "Renata Mikolas",
+  "genre": "non-fiction",
+  "price": 349,
+  "title": "Sunday Sauce from a Modena Table",
+  "blurb": "My grandmother never measured anything, which is the first lesson of this book. She cooked for twelve people at a table in Modena with a wooden spoon, a bottle of oil and an unfailing sense of when the sauce was ready. This collection gathers the Sunday recipes she taught me, and the ones I learned later from the neighbours who came to the back door for bread. There are ragus that simmer for an afternoon, soups that use up the end of the week, fresh pasta made by hand on a board, and a few dishes that are simply bread and tomatoes and salt.",
+  "in_stock": true
+ },
+ {
+  "id": "b090",
+  "author": "Renata Mikolas",
+  "genre": "non-fiction",
+  "price": 269,
+  "title": "Cakes for Ordinary Ovens",
+  "blurb": "A cake is mostly patience, and most home ovens lie about the temperature. This book is written for people with one tin, one mixing bowl and a kitchen that is either too warm or too cold, which describes almost everyone. It covers the basics first: how butter should feel, why eggs must be at room temperature, and what the batter looks like just before it is ready. Then come the cakes: a plain sponge for birthdays, a dense chocolate loaf for wet afternoons, a lemon cake that improves on the second day, and a few showy layered creations for when company is coming.",
+  "in_stock": true
+ },
+ {
+  "id": "b091",
+  "author": "Matej Slavik",
+  "genre": "non-fiction",
+  "price": 369,
+  "title": "Huts and High Passes: A Walker's Guide to the Alps",
+  "blurb": "There are more than four hundred huts in the Alps where you can sleep for the price of a plate of soup, and this guide is written for people who want to find them. It is organised by valley and by pass, with notes on which routes are for strong walkers, which are for families, and which should be left alone in early summer when the snow has not yet gone. Each section describes the view from the hut, the state of the path, the nearest bus or train, and the kind of dinner you can expect. There are practical sections on weather, emergency numbers and how to read a Swiss or Austrian waymark.",
+  "in_stock": true
+ },
+ {
+  "id": "b092",
+  "author": "Marta Sedivy",
+  "genre": "non-fiction",
+  "price": 579,
+  "title": "The Patient Instrument: A Life of Hilda Roubik",
+  "blurb": "Hilda Roubik was not a famous woman, and she did not want to be one. She spent thirty-one years in a basement laboratory at a provincial technical institute, building instruments that measured the things other scientists were too impatient to measure properly: the slow drift of a magnetic needle, the tremor of a bridge under a lorry, the faint electrical hum of a damp wall. This biography draws on her notebooks, her letters to a pen pal in Leeds, and interviews with the students who learned from her and then forgot her name.",
+  "in_stock": true
+ },
+ {
+  "id": "b093",
+  "author": "Dusan Pesek",
+  "genre": "non-fiction",
+  "price": 199,
+  "title": "Reedbed Mornings: A Birdwatcher's Companion",
+  "blurb": "Before dawn on the reedbeds, the only thing moving is the bittern, and you have to be very still to see it. This book is a field guide to patience as much as to birds. It covers the common species of wetlands, hedgerows, upland moors and town parks, with notes on song, flight and habitat. Each chapter is organised around a season and a place: the spring wader passage on the mudflats, the autumn finches in the alders, the winter gulls that gather behind the dam.",
+  "in_stock": true
+ },
+ {
+  "id": "b094",
+  "author": "Josef Rublik",
+  "genre": "non-fiction",
+  "price": 299,
+  "title": "Fix It Before Winter: A Home Repair Manual",
+  "blurb": "The first rule of home repair is to turn off the water before you turn anything else. This manual assumes you own a house, a flat or a rented room with an opinion about its pipes, and that you would rather fix a dripping tap than call someone who will charge you triple. It covers the jobs that come up every year: a leaking radiator valve, a door that sticks in damp weather, a cracked tile, a ceiling stain, and the electrical socket that makes a faint noise when the kettle is on. Each job is set out in numbered steps, with a list of tools, a rough time estimate and a box marked when to stop and call a professional.",
+  "in_stock": false
+ },
+ {
+  "id": "b095",
+  "author": "Michaela Pavlik",
+  "genre": "non-fiction",
+  "price": 329,
+  "title": "Slow Miles: A Twelve-Week Path to Running",
+  "blurb": "Most people start running because they want to stop feeling slow. This book is for those people, and for the many who abandoned running after a few painful weeks and believed the problem was their character. The problem was almost always the plan. Pavlik lays out a twelve-week programme that begins with walking intervals and builds, gently, to a steady forty-minute run. Each week includes a short explanation of what the body is doing, how to tell tiredness from injury, when to stop, and how to pick shoes without being sold a fashion. There are sections on hills, cold weather, sleep and the mental side of the first race.",
+  "in_stock": true
+ },
+ {
+  "id": "b096",
+  "author": "Blanka Rejnova",
+  "genre": "children",
+  "price": 199,
+  "title": "The Fox Who Lost His Shadow",
+  "blurb": "The fox had lost his shadow in the night, and he was very cross about it. Without a shadow he could not hide in the long grass beside the railway, and the rabbits had already noticed. His sister Tilda thinks he should simply go and ask the owl, who knows everything that happens after dark. The owl, however, insists on payment, and the payment is a riddle that nobody in the wood can solve. The story is funny and quick, with a clever badger, a flock of starlings who gossip in rhyme, and a very serious snail who keeps the time.",
+  "in_stock": true
+ },
+ {
+  "id": "b097",
+  "author": "Blanka Rejnova",
+  "genre": "children",
+  "price": 229,
+  "title": "Wren and the Rescued Hare",
+  "blurb": "Wren found the hare in the ditch with one ear bent flat and a bramble caught in its fur. She is eight, and she has been told many times not to touch wild animals, but the hare is so still and so frightened that she cannot leave it there. With the help of her grandfather's old wheelbarrow and a box lined with a towel, Wren carries the hare home to the farm and sets out to find a vet. The road is long, the rain is cold and the hare is not an easy patient.",
+  "in_stock": false
+ },
+ {
+  "id": "b098",
+  "author": "Kristyna Sebek",
+  "genre": "children",
+  "price": 159,
+  "title": "Tortoise and the Very Long Umbrella",
+  "blurb": "Tortoise had the largest umbrella in the valley, but nobody had ever asked him to share it. On the first wet morning of spring, a very small snail is standing in the lane with nowhere to go, and Tortoise, who is slow about most things, is quick about this. He opens the umbrella and sets off down the lane. The rain gets heavier. A mouse comes running. Then a hedgehog, then two frogs, then a family of ducklings who have never been so wet. The umbrella is enormous and the rain is very wet, and by the time they reach the pond everyone is squashed together and very cheerful.",
+  "in_stock": true
+ },
+ {
+  "id": "b099",
+  "author": "Magda Vosahlova",
+  "genre": "children",
+  "price": 189,
+  "title": "Goodnight from the Hollow Oak",
+  "blurb": "Every night at seven, the owls in the Hollow Oak tell one story, and the youngest animal always gets to choose. This collection gathers twelve bedtime tales for small listeners who are not quite ready for sleep. There is a mole who wants to see the moon, a hedgehog who is afraid of the dark, a pair of frogs who cannot agree on a lullaby, and a badger who is never ready for bed. Each story is short enough to read in five minutes and gentle enough to end with a yawn. The language is simple and repetitive in the best way, with refrains for children to join in, and a soft pause at the end of every tale for the grown-up to whisper goodnight.",
+  "in_stock": true
+ },
+ {
+  "id": "b100",
+  "author": "Patrik Stehlik",
+  "genre": "children",
+  "price": 349,
+  "title": "The Map Under the Bridge",
+  "blurb": "Leo found the map pinned under the bridge, behind a loose stone and a tin of old sweets. It was drawn in faded ink, with a castle on a hill, a river that changed direction, and a small red cross beside a tunnel marked Do Not Dig. Leo is eleven and has lived in the river town of Stara Lhota all his life without anything exciting happening, so he is not going to ignore a treasure map just because it is old. He enlists his best friend Ruzena, who keeps a notebook of every mystery she has ever solved, and a younger cousin who tags along uninvited. The route leads through a flooded quarry, a ruined chapel and a tunnel that breathes cold air.",
+  "in_stock": true
+ }
+]

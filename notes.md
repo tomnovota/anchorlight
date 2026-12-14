@@ -5,6 +5,55 @@
 
 ---
 
+## Part 0 — What was provided (the original files)
+
+Only these files came with the task. Everything else in the repo is my work (see `CLAUDE.md`).
+
+```text
+takehome/
+├── TASK.md                  the assignment
+├── data/
+│   ├── traces_A.jsonl       claude-sol-5: 200 lines = 100 requests × 2 runs
+│   ├── traces_C.jsonl       mistral-vega-3: 100 lines = the same 100 requests, 1 run
+│   └── replays.jsonl        1,436 lines = 359 turns × 4 other models
+└── models/                  one "model card" per model: prices, context window, hosting, maker's benchmarks
+    ├── claude-sol-5.md      (current production model)
+    ├── mistral-vega-3.md    (the one the shop tried)
+    ├── gpt-pluto.md
+    ├── deepseek-v9-flash.md
+    └── glm-8-flash.md
+```
+
+### The three data files
+
+| File | What it is | One line = | When |
+| --- | --- | --- | --- |
+| `traces_A.jsonl` | **Run 1:** the real production traffic, exported by the shop's developer. **Run 2:** the same 100 requests sent again to the same setup | one request, from the customer's message to the final answer | run 1: 5–11 Oct (real traffic, 90 sessions); run 2: 14 Oct (batch) |
+| `traces_C.jsonl` | The developer's test: the same 100 requests run on Vega instead of Claude, with the same prompt and tools | one request (same format) | 20 Oct (batch) |
+| `replays.jsonl` | Every model call of Claude run 1, re-sent **one at a time** to 4 other models, each time with **Claude's** conversation so far | one model's response to one call (no tool results, no final answer) | – |
+
+### What one request line contains (`traces_A`, `traces_C`)
+
+- `request_id` (r001–r100, the same ids across all files), `session_id`, `received_at`, `model`, `run`
+- `final_answer`: the text the customer saw
+- `totals`: cost in USD, input/output tokens, latency, number of model calls
+- `turns`: every model call in the agent loop. For each one:
+  - `request`: the full message list sent to the model (system prompt, customer message, earlier tool calls and **tool results**) + the tool definitions
+  - `response`: text or tool calls
+  - `usage`: tokens (input, output, cached, reasoning); plus `cost_usd` and `latency_ms`
+
+### What the files give us indirectly
+
+- **The assistant's design:** the system prompt and the 2 tools (`search_books`, `book_detail`) are in every request.
+- **The catalogue:** there is no catalogue file. The 100 books (title, author, genre, price, blurb, stock) are rebuilt from the tool results inside the traces.
+- **Prices:** the model cards; the traces' `cost_usd` matches them exactly.
+
+### What is *not* provided
+
+No catalogue file, no shop code, no sales/click data, no customer accounts, no conversation history between requests, and no full multi-turn runs for gpt-pluto, deepseek or glm (only single-call replays).
+
+---
+
 ## Part 1 — Who is who
 
 There are two "companies" in this task, and it helps to keep them apart:
