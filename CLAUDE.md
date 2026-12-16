@@ -10,7 +10,9 @@
 - [understand_customer.md](understand_customer.md): objectives (O1–O6), target properties (P1–P16), current gaps, metrics, technical properties (T1–T14). **The reference for what "quality" means.**
 - [notes.md](notes.md): early data findings and the first brainstorm.
 - [solution_steps.md](solution_steps.md): a brief step-by-step log of how the task was solved. **Add a step after each phase.**
-- `src/` code, `results/` derived data. **`./run_all.sh` regenerates all of `results/`** (catalogue → mentions → checks → quality → cost → retrieval → extra checks → bootstrap).
+- `src/` code, `results/` derived data. **`./run_all.sh` regenerates all of `results/`** (catalogue → mentions → checks → quality → cost → retrieval → extra checks → bootstrap → design cost → prototype).
+- [design.md](design.md): the recommended solution (direction B) + alternatives A/C, cost per component, rollout gates, deployment. Numbers from `src/design_cost.py` → `results/design_cost_report.md`. [to_verify.md](to_verify.md): everything not derived from the data, with its check status.
+- [prototype.md](prototype.md): offline prototype of direction B (`src/prototype.py` → `results/prototype_report.md`); guard/search/validator real, LLM steps replaced by recorded answers. `--show rXXX --answers <model>` traces one request.
 - [shortcomings.md](shortcomings.md): known shortcomings of the existing solution (S1–S16) and of the provided data (traps D1–D10, missing M1–M10).
 - `presentation/`: the user's own folder; don't touch unless asked.
 - **Where to continue:** the "▶ Where to continue" section at the end of [solution_steps.md](solution_steps.md).
@@ -29,7 +31,7 @@
   - scraper session: s_e2feb055badf
   - injections: r061, r090
   - false "nothing by this author": r070
-- **Client timeout + retry:** calls over 30 s are re-sent with the same turn number; the failed attempt is billed (7.5% of Claude run 1) and drives the latency tail (p90 41 s → 13 s without it). Use `logical_turns()` from `src/load.py`; replay turn numbers are logical turns.
+- **Client timeout + retry:** calls over 30 s are re-sent with the same turn number; the failed attempt is billed (7.5% of Claude run 1) and drives the latency tail (customer requests: p90 40.4 s → 12.2 s without it). Use `logical_turns()` from `src/load.py`; replay turn numbers are logical turns.
 - The pasted reading logs (r038, r064, r083) list books the shop doesn't sell; Vega recommended books from the r064 log.
 - Quality results: `results/quality_report.md` (re-run `src/checks.py` then `src/report_quality.py`). Cost + latency scenarios: `results/cost_report.md` (`src/cost.py`).
 - Vega replay "no book" answers are translated titles of correct catalogue books (fixable with a structured output); Vega's full run also invents real-world books (r036, r089).
@@ -48,4 +50,4 @@
 - **No hand labelling.** Quality = objective automatic checks (exists, in stock, in budget, language, already-read, author exists) + **Claude run 1 ↔ run 2 as the reference and noise floor** ("not worse than Claude", not "good"). At most a short human spot-check of a few cases. An absolute quality bar (shop-labelled set + LLM judge) is a stated next step.
 - **Cost aim (not a hard cap):** aim to cost less per request than the current Claude setup (about $0.036/request) at equal or better quality; avoid expensive, fancy designs. If the core job (P1–P5) needs more, quality wins, and the extra cost must be justified. No exact margin modelling.
 - Latency targets (P11) are agreed: first output ≤ about 1.5 s, p50 ≤ about 5 s, p90 ≤ about 10 s.
-- A prototype of the target pipeline is optional, only if time remains.
+- **Design decisions (step 6):** design only, no build (a build may come later, after the user confirms the design). Assume a realistic catalogue (~500k titles). Any model may be proposed; **EU models preferred** (Anchorlight: EU AI independence + price guarantee). Recommended = direction B (Mistral EU pipeline; answer model Mistral Large 4, priced uncached; Small 4 as the cheaper comparison; Scaleway Paris), alternatives A (lean) and C (premium). A "no match" answer must give a checkable reason, unverified ones get a second opinion, and closest books are always shown (escalation 5%). Deployment: AWS Frankfurt as the default (employer's preferred cloud; customers' environments), Scaleway Paris for maximum EU independence; AWS prices are rough until checked (to_verify V26–V28). Rollout: fixes on Claude → pipeline on Claude → EU model, each gated on the noise floor. Real-world prices only from the user's checks, recorded in [to_verify.md](to_verify.md).

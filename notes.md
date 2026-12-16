@@ -78,7 +78,7 @@ Vocabulary from the job ad to reuse: *cost per unit of business work, replay, ev
 ## Part 2 — What the assistant looks like (from evidence in the files)
 
 ### 2.1 Architecture (reconstructed)
-- **A tool-calling agent loop:** a system prompt + 2 tools, run until the model stops calling tools. Claude takes 3.9 turns on average.
+- **A tool-calling agent loop:** a system prompt + 2 tools, run until the model stops calling tools. Claude makes 3.9 billed calls on average (3.6 turns without retries).
   - `search_books(query, genre?, max_price?)` returns at most 5 hits: id, title, author, genre, price. **No stock info.**
   - `book_detail(id)` returns the blurb, price and `in_stock`.
 - The design forces an **N+1 pattern**: one search, then one detail call per candidate *just to check stock*.
@@ -220,8 +220,8 @@ Principles to show along the way:
 ---
 
 ## Appendix — early data facts (for later phases)
-- Cached tokens = 0 everywhere. A simulation suggests caching would save about 33% on Claude and about 56% on Vega. The system prompt + tools (about 660 tokens) are under the 1,024-token minimum, so turn 1 can't be cached.
-- Claude: input is about 78% of cost, output 615 tokens on average. Vega: 7.3 turns, 18.8k input tokens on average, 163 `book_detail` calls vs Claude's 318.
+- Cached tokens = 0 everywhere. A simulation suggests caching would save about 33% on Claude and about 56% on Vega (early estimate; final numbers in `results/cost_report.md`). The system prompt + tools (about 660 tokens) are under the 1,024-token minimum, so turn 1 can't be cached.
+- Claude: input is about 78% of cost, output 615 tokens on average. Vega: 7.3 calls, 18.8k input tokens on average, 163 `book_detail` calls vs Claude's 318.
 - Replays: 359 turns × 4 models, each turn re-sent with Claude's run-1 history. GLM has 44 "reasoning must be passed back" errors (a harness bug). DeepSeek has 10 context-overflow errors. All models have scattered 429/5xx errors.
 - Stock and prices didn't change between runs (checked).
 - Run 1 = real traffic 5–11 Oct; run 2 = batch on 14 Oct; Vega = batch on 20 Oct.

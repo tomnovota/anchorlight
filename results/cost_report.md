@@ -13,6 +13,7 @@
 | injection | 2 | $0.006 | 0% | $0.0032 | 1.0 |
 
 - input tokens: 78% of the bill; timed-out calls (billed, answer thrown away): $0.274 = 7.5%
+- per request, all 100: 3.9 billed calls (3.6 logical turns, retries removed); 10,917 input tokens
 
 ### Vega full run: $2.81 for 100 requests ($0.0281/request)
 
@@ -25,6 +26,7 @@
 | injection | 2 | $0.004 | 0% | $0.0020 | 1.0 |
 
 - input tokens: 90% of the bill; timed-out calls (billed, answer thrown away): $0.072 = 2.6%
+- per request, all 100: 7.3 billed calls (6.9 logical turns, retries removed); 18,801 input tokens
 
 ## 2. Levers, average cost per request on the real traffic mix (100 requests)
 

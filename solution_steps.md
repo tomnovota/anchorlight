@@ -10,17 +10,18 @@
 | 4 | Offline evaluation harness + noise floor | 2 h | ~2 h |
 | 5 | Cost diagnosis + simulations (caching, turns, long inputs, models) | 2 h | ~1.5 h |
 | 5b | Remaining offline measurements (search recall, brevity, repeats, abuse, error bars) | – | ~1.5 h |
-| 6 | Design the target solution, compare it with the baselines, recommendation + rollout + how we'd know | 1.5 h | |
+| 6 | Design the target solution, compare it with the baselines, recommendation + rollout + how we'd know | 1.5 h | ~1.5 h |
+| 6b | Offline prototype of the pipeline (+ "no match" policy) | *only if time* | ~1.5 h |
+| 6c | AWS deployment variant | – | ~0.5 h |
 | 7 | Presentation (Czech) + submission package | 2 h | |
-| — | *Optional:* prototype of the target pipeline | *only if time* | |
-| | **Total** | **~12 h** | **~8.5 h so far** |
+| | **Total** | **~12 h** | **~12 h so far** |
 
 
 ## 1. Overall scan of the repo and the problem
 - Read the assignment, the model cards, the data files and the job description (Anchorlight AI = AI cost assurance; the bookshop is a simulated customer).
 - Mapped the data: Claude run 1 (real traffic) and run 2 (re-sent requests), the Vega full runs, and the single-turn replays for 4 models.
 - First numbers:
-  - Vega saved only 23%, not 50%: 7.3 turns vs 3.9.
+  - Vega saved only 23%, not 50%: 7.3 calls per request vs Claude's 3.9.
   - No prompt caching is used anywhere.
   - 3 giant pasted inputs make up about 30% of the cost.
 - First traps found in the data:
@@ -68,7 +69,7 @@
 - **Vega replay** (writes the answer from Claude's search results): "no book" in only 7%, Jaccard 0.77. **So Vega's failure comes from its own search loop (tools + Czech), not from writing the answer.**
 - **gpt-pluto replay:** recommends **out-of-stock books without a warning in 18 of 75 answers**, although `in_stock: false` was in its context. A P1 failure, verified by hand.
 - **deepseek / glm replays:** too few final answers to judge (deepseek answered 29/89, glm 49/89; the rest are more tool calls, errors or the GLM harness bug).
-- **New trap: client timeout + retry.** A call that takes over 30 s is re-sent with the same turn number, and the first attempt is still billed: 28 calls in run 1 = **7.5% of Claude's bill**. It explains the latency tail: **Claude p90 41 s → 13 s without the failed attempts** (p50 10.3 → 9.6 s). Replay turn numbers are logical turns (retries removed).
+- **New trap: client timeout + retry.** A call that takes over 30 s is re-sent with the same turn number, and the first attempt is still billed: 28 calls in run 1 = **7.5% of Claude's bill**. It explains the latency tail: **Claude p90 40.4 s → 12.2 s without the failed attempts** (p50 10.1 → 9.5 s, customer requests). Replay turn numbers are logical turns (retries removed).
 - Limits: "not worse than Claude", not "good". Replays are off-policy (the model didn't choose the searches). n is small (37 Czech, 45 English comparable requests).
 - Time: estimate 2 h · actual ~2 h
 
@@ -130,20 +131,67 @@ Everything that can still be measured from the given data, done before the desig
   - All proposed levers are clearly cheaper: Claude with 3 fixes −57% [−69%, −37%]; Vega workflow, EU hosting −83% [−88%, −75%].
 - Time: ~1.5 h
 
-## ▶ Where to continue (next session): step 6
-**Goal:** design the target solution from the evidence and compare it with the baselines (Claude today, Vega today) on quality, cost and latency. Then the rollout and how we'd know it works. Inputs: `results/*.md`, the building blocks T1–T14 in [understand_customer.md](understand_customer.md) §5.
+## 6. Design of the target solution
+- **Steer from the user:** design only, no build; a realistic catalogue (~500k titles, so "whole catalogue in the prompt" is out); any model, **EU preferred** (Anchorlight's goals: EU AI independence and a **price guarantee**); the cost of each part; several directions.
+- One pipeline: guard → understanding (small EU LLM) → hybrid multilingual search → rerank → **one answer call with JSON book ids** → validator → product cards. Hard caps give a known worst case per request.
+- `src/design_cost.py` → `results/design_cost_report.md`: cost per component, per direction, 3 volumes, incremental break-even, self-hosting, latency budget.
+  - **Measured from the data:** token sizes (a candidate book ≈ 243 tokens) and latencies.
+  - **Real-world prices checked by the user:** Mistral (Large 4, Small 4, Ministral 3 3B, Embed, +10% EU), Scaleway Paris infrastructure, EU GPUs.
+  - **Still assumptions:** see [to_verify.md](to_verify.md).
+- **B's answer model became Mistral Large 4**, priced uncached: the cache saving counts only once the EU endpoint shows hits. Small 4 is the cheaper comparison.
 
-**The evidence the design rests on:**
-1. Fixes that don't change answers (no retries, caching, guard): Claude −57%, no quality risk.
-2. Workflow (planning call → search → answer call): Claude −69%, Vega EU −83%; latency within targets.
-3. The planning call must write **English keywords** (or the search must become multilingual), and allow **one optional second search round**.
-4. **Structured output** (book ids, titles from the catalogue): removes translated titles, out-of-stock and invented books by design, and makes clicks measurable.
-5. Guard: the scraper (Claude lists 83 books) and giant pastes; Vega needs **prompt-leak protection** (it prints the system prompt).
-6. gpt-pluto is ruled out (out-of-stock recommendations). deepseek and glm can't be judged (thin data; deepseek is US-only).
+  | direction | $/request | worst case | fixed/month | p50 | note |
+  |---|---|---|---|---|---|
+  | A lean (Small 4, no understanding step) | $0.0011 (−97%) | $0.002 | €403 | 1.2 s | weak on nuance; Czech quality unproven |
+  | **B balanced (Large 4 + 5% escalation)** | **$0.0043 (−88%)**; cache hit −91%; Small 4 −95% | $0.043 | €485 (AWS ~$723, rough) | 2.2 s | recommended |
+  | C premium (Claude answers, 10% judged, HA) | $0.0134 (−63%) | $0.047 | €679 | 4.9 s | slowest; not EU-independent |
 
-**Open decision for the user:** is Vega (EU) the final recommendation, or only "the candidate for phase 3, after shadow traffic"? My proposal: three phases, each changing one thing:
-1. no-answer-change fixes on Claude;
-2. the workflow + structured output, still on Claude;
-3. a model switch to Vega, gated on the noise floor.
+- **Volume decides.** Incremental break-even: B beats today's Claude above ~17k requests/month, but **Claude + phase 1 fixes only above ~40k** (~56k on AWS, rough prices). Below that, B is justified by latency, the Czech search, measurable clicks and EU independence, not by cost. The shop's volume is the first question to ask. Self-hosting pays off only from ~157k (one L4, small model) to ~573k (one H100) requests/month.
+- Personalisation: in-request and in-session only (already read, already shown, gift detection); an opt-in profile is later (no identity in the data).
+- Rollout kept as three phases with gates (fixes on Claude → pipeline on Claude → EU model), so each quality change has one cause.
+- Consistency pass over all files: turns are "3.9 billed calls (3.6 turns without retries)"; latency is quoted for customer requests (p50 10.1 s, p90 40.4 s); the 100-book catalogue is ~39k tokens (an early estimate said 18k); both now come from code (`cost_report.md`, `design_cost_report.md`).
+- Output: [design.md](design.md), [to_verify.md](to_verify.md)
+- Time: estimate 1.5 h · actual ~1.5 h
 
-**Still unmeasured (state it as a risk / next step):** multilingual semantic search (needs an embedding model), real quality of the new design's answers (needs new model runs), an absolute quality bar (shop-labelled set + LLM judge), P6 clicks, P16 personalisation.
+## 6b. Offline prototype of the pipeline
+- `src/prototype.py` → `results/prototype_report.md`, `results/prototype_runs.jsonl`; explained in [prototype.md](prototype.md). It runs the 100 real requests through direction B:
+  - **real:** guard, search, validator, product cards;
+  - **recorded model outputs from the traces:** the two LLM steps (understanding, answer).
+- `--show <request> --answers <model>` traces one request step by step (for a live demo).
+- **Results:**
+  - The guard rules stop all 8 abuse requests and no customer; the 3 pastes are capped.
+  - The validator rejects gpt-pluto's 18 out-of-stock books, Vega's translated titles and the r064 reading-log titles.
+  - Mean cost estimate $0.0039/request; the pastes go from $0.30–$0.42 to $0.006.
+- **New finding:** a validator can't catch a wrong "we have nothing", and a search score can't separate correct from wrong no-matches (3.1–4.9 vs 0.0–11.0).
+- **Closing the gap** ([design.md](design.md) §3a):
+  - **The policy:**
+    - a "no match" must give a checkable reason (the books it cites really are out of stock);
+    - unverified ones get a second opinion;
+    - every no-match shows the 3 closest books from a relaxed search.
+  - **Result:** only 1 of 26 wrong "nothing" answers gets past all three (in Vega's old loop).
+  - **Escalations:** Claude 2%, Vega replay 9% (mostly translated titles), so B's budget is 5%.
+- Limits: the rules were written on the same 100 requests; the answers were written from the shop's search, not from our candidates; the search is keyword-only.
+- Time: ~1 h
+
+## 6c. AWS
+- The job ad asks for "cloud (ideally AWS)" as a candidate skill, and Anchorlight deploys into the customer's environment. So the deployment got an **AWS Frankfurt** reference stack (Fargate, OpenSearch Service, ElastiCache, Bedrock or the Mistral API, WAF), next to Scaleway.
+- **The design doesn't change; the hosting does:**
+  - AWS fixed cost is ~$723/month for B, about 1.4× Scaleway. These are my rough prices, not checked: to_verify V26–V28.
+  - So B needs ~56k requests/month (vs ~40k) to beat Claude + phase 1 fixes.
+  - EU independence becomes partial: EU models, but a US infrastructure provider.
+- `src/design_cost.py` now prices both clouds.
+- Time: ~0.5 h (with 6b's no-match follow-up)
+
+## ▶ Where to continue (next session): step 7
+**Goal:** the presentation (Czech, 75 min) + the submission package.
+1. **README.md** for the package: what's in the repo, how to run it (`./run_all.sh`), the reading order (TASK → understand_customer → shortcomings → results → design → prototype).
+2. **Choose 2–3 deep topics** for the in-depth questions. Proposed: quality without labels (noise floor), why Vega didn't save 50% (turns, Czech, search), cost and latency of the design (incl. the volume break-even); the prototype's `--show` as a live demo.
+3. Presentation outline (the user's `presentation/` folder: don't touch unless asked).
+
+4. **Submission package** (send the day before the interview): the repo (code, `results/`, documents) + the presentation. Decide whether `presentation/` goes into the repo; it was left out of the commits so far.
+
+**State at the end of session 5:**
+- Everything is committed (`Design, cost model and offline prototype…`) except `presentation/`.
+- About 12 h used of the ~12 h budget; step 7 remains (estimate 2 h).
+
+The consistency pass is done; re-check only if numbers change (after `./run_all.sh`). The user still has to check the open items in [to_verify.md](to_verify.md) (⬜/🟡). Decided by the user: README, deep topics and the presentation are discussed in a **new session**.

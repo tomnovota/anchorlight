@@ -84,7 +84,7 @@ def diagnosis(name, traces):
         rows.append(dict(rid=rid, seg=segment(t), lang=language(user_message(t)),
                          cost=t["totals"]["cost_usd"], in_cost=u_in * p["inp"] / 1e6,
                          timeout=sum(c["cost_usd"] for c in timed_out_calls(t)),
-                         turns=logical_turns(t)))
+                         turns=logical_turns(t), calls=len(t["turns"]), tokens_in=u_in))
     total = sum(r["cost"] for r in rows)
     out = [f"### {name}: ${total:.2f} for 100 requests (${total/100:.4f}/request)\n",
            "| slice | requests | cost | share of bill | cost/request | logical turns |",
@@ -103,6 +103,9 @@ def diagnosis(name, traces):
     to = sum(r["timeout"] for r in rows)
     out.append(f"\n- input tokens: {inc/total:.0%} of the bill; timed-out calls (billed, answer thrown away): "
                f"${to:.3f} = {to/total:.1%}")
+    out.append(f"- per request, all 100: {statistics.mean(r['calls'] for r in rows):.1f} billed calls "
+               f"({statistics.mean(r['turns'] for r in rows):.1f} logical turns, retries removed); "
+               f"{statistics.mean(r['tokens_in'] for r in rows):,.0f} input tokens")
     return "\n".join(out)
 
 

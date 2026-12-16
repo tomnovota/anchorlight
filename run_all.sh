@@ -10,4 +10,6 @@ python3 src/cost.py > /dev/null
 python3 src/retrieval.py > /dev/null
 python3 src/extra_checks.py > /dev/null
 python3 src/bootstrap.py > /dev/null
+python3 src/design_cost.py > /dev/null
+python3 src/prototype.py > /dev/null
 echo "results/ regenerated:"; ls results/

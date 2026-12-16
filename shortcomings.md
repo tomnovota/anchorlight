@@ -9,7 +9,7 @@ Evidence ids refer to `data/traces_A.jsonl` run 1 unless stated otherwise. Numbe
 | S1 | Search | Doesn't work for Czech queries | 55/68 Czech queries return nothing; Vega's Czech queries find a right book in 11% of requests (Claude's in 68%) | Wasted turns; Vega's "we have nothing" on 59% of Czech requests |
 | S2 | Search | No stock in results → one extra `book_detail` call per candidate | 318 `book_detail` calls in 100 requests | More turns, cost, latency |
 | S3 | Search | Author search fails; top 5 only, no pagination | r070 (Claude) and r041 (Vega): "nothing else by this author", which is wrong | False "we don't have it" |
-| S4 | Design | Open agent loop: the whole history is re-sent on every turn | 3.5 turns on average; input = 78% of the bill | Cost grows faster than the number of turns |
+| S4 | Design | Open agent loop: the whole history is re-sent on every turn | 3.9 billed calls per request (3.6 turns without retries), ~10.9k input tokens; input = 78% of the bill | Cost grows faster than the number of turns |
 | S5 | Cost | No prompt caching; the fixed prefix (~660 tokens) is below the 1,024-token cacheable minimum | 0 cached tokens anywhere; caching would save 36% | Overpaying for repeated input |
 | S6 | Client | 30 s timeout + retry; the abandoned call is still billed | 28 calls = 7.5% of the bill; p90 latency 40 s → 12 s without them | Cost and the latency tail |
 | S7 | Guard | No input-size cap | 3 pasted reading logs (r038, r064, r083) = 31% of the bill | Unpredictable cost ($0.003–$0.42 per request) |

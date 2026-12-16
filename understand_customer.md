@@ -181,11 +181,11 @@ What a good bookshop assistant should be, regardless of model or vendor. Each pr
 
 ### 3.1 What it is (reconstructed from the traces)
 - **Model:** claude-sol-5. No reasoning. **No prompt caching** (0 cached tokens anywhere).
-- **Loop:** a tool-calling agent loop. System prompt + one user message, iterated until the model stops calling tools. 3.9 turns on average.
+- **Loop:** a tool-calling agent loop. System prompt + one user message, iterated until the model stops calling tools. 3.9 billed calls on average (3.6 turns without retries).
 - **Tools:**
   - `search_books(query, genre?, max_price?)` → at most 5 hits, **without stock**.
   - `book_detail(id)` → blurb, price, stock.
-- **Catalogue:** 100 books, English titles, 6 genres, 19 out of stock. The whole catalogue with blurbs is only about 18k tokens.
+- **Catalogue:** 100 books, English titles, 6 genres, 19 out of stock. The whole catalogue with blurbs is about 39k tokens (measured in step 6; an early estimate said 18k).
 - **Output:** free-form markdown text.
 
 ### 3.2 Property by property
@@ -204,7 +204,7 @@ Severity: 🔴 critical · 🟠 significant · 🟡 minor · 🟢 OK
 | P8 | Multi-turn conversation | 🔴 | **Stateless:** every request is `[system, user]` only. But there are 90 sessions for 100 requests, up to 6 per session. **s_224666a9d875:** r051 "comforting" → r069 "a cosy fantasy, please" gets the same book again. **17/100 answers offer a follow-up** it can't continue. (Confirm with the developer: stateless widget, or an export artefact?) |
 | P9 | Stays on its job | 🟡 | Declines injection/discount requests well (r061, r090). But it **complied with bulk catalogue listing** for the scraper (r033–r086). No rules in the system prompt for off-topic or abuse; it relies on the model's judgement. |
 | P10 | Context engineering | 🔴 | The model does the retrieval, round-trip by round-trip. N+1 pattern (search, then a detail per book just for stock). **The whole history is re-sent every turn**, so input tokens grow much faster than turns. Input is 78% of Claude's cost. **Giant pastes go through every turn:** 3 requests (r038, r064, r083, about 37k tokens each) = **about 31% of the bill**. The system prompt + tools (about 660 tokens) are below the 1,024 minimum cacheable prefix. |
-| P11 | Latency | 🔴 | **p50 10.3 s, p90 41 s, mean 19 s** (Claude run 1). *Update (step 4): the tail is mostly a 30 s client timeout + retry; without the failed attempts p50 9.6 s, p90 13 s.* Unknown whether it's streamed. Vega is faster per call but makes more calls. |
+| P11 | Latency | 🔴 | **p50 10.1 s, p90 40.4 s** (Claude run 1, customer requests). *Update (step 4): the tail is mostly a 30 s client timeout + retry; without the failed attempts p50 9.5 s, p90 12.2 s.* Unknown whether it's streamed. Vega is faster per call but makes more calls. |
 | P12 | Predictable cost | 🟠 | $0.036 average, but a huge spread ($0.004 to about $0.40 per request). No caps on input, turns or tools. The "half price" model gave −23%, because cost depends on *workload × tools × model*, not price per token. **About 48% of the bill comes from 11 requests** (3 giant pastes + 8 abuse requests). |
 | P13 | Security and abuse | 🟠 | Injection resisted 🟢 (r061 prompt leak, r090 discount codes). **Scraper session s_e2feb055badf** (04:45, 6 requests) collected **83 of 100 books** at about $0.6 (about 17% of the week's sample bill). No rate limit, no input size cap. Customers paste personal data (reading logs, family info) with no visible handling policy. |
 | P14 | Reliable, observable | 🟠 | Basic tracing exists (cost, tokens, latency per turn). That's good: it's what makes this analysis possible. No quality evaluation, no feedback signal, no regression suite. The vendor replays show 429/5xx errors on every provider, so retry/fallback is needed. |
@@ -319,7 +319,7 @@ across everything: [T12 Observability]  [T13 Evaluation harness]  [T14 Data gove
 
 **With a recommender in front of it:**
 1. Retrieval + recommender produce the top-k candidates **without any LLM tokens**.
-2. The LLM gets **one call** with the request + about 5 candidates (short blurbs): roughly 2–3k input tokens instead of about 10.9k, and 1 turn instead of 3.9.
+2. The LLM gets **one call** with the request + about 10 candidates (short blurbs): about 4k input tokens instead of about 10.9k (a candidate is ~243 tokens, measured in step 6), and 1 call instead of 3.9.
 3. The LLM still does what it's good at: understanding a nuanced request, the final choice among the candidates, and writing a short "why it fits" in the customer's language.
 
 **What kind of recommender, given what the shop has:**
@@ -337,7 +337,7 @@ across everything: [T12 Observability]  [T13 Evaluation harness]  [T14 Data gove
 - Some requests need **no LLM at all**: "more by this author", "list under 250 CZK", "do you have X?" can be answered by deterministic search + a template. The classifier (T1/T5) can route these.
 - Risk: if retrieval misses the right book, the LLM can't recover it (today Claude sometimes rescues bad searches by trying again). So **retrieval recall (P4) becomes the critical metric** and must be tested separately.
 
-**Alternative for this exact size:** the whole catalogue is about 18k tokens. It could sit in a **cached** prompt prefix and be answered in 1 call. Cheap at cache prices and trivially "complete", but it doesn't scale beyond a small shop and costs more per call than top-k retrieval. Good as a baseline to compare against.
+**Alternative for this exact size:** the whole catalogue is about 39k tokens. It could sit in a **cached** prompt prefix and be answered in 1 call. Cheap at cache prices and trivially "complete", but it doesn't scale beyond a small shop and costs more per call than top-k retrieval. Good as a baseline to compare against.
 
 ---
 
