@@ -185,7 +185,7 @@ Everything that can still be measured from the given data, done before the desig
 ## 7. Review, presentation and submission package
 - **Review against the raw data:** `run_all.sh` reproduces `results/` byte for byte; costs, retries (7.5%), zero caching, the r061 leak and the Czech "no book" mechanism re-checked from the raw traces.
 - **design.md §1 rewritten** as measured / simulated / modelled. The Czech claim corrected: given Claude's search results, Vega is +15 pp "no book" [+3, +27] in Czech, outside the noise floor; all 5 cases are Claude's own picks with translated titles (checked). The replays cover 69/89 requests.
-- **Deck:** `presentation/deck.html` (28 slides, English, spoken in Czech). Figures come from `src/figures.py` (matplotlib, `requirements.txt`, `.venv` via uv). `presentation/export_pdf.sh` regenerates the figures and writes `presentation/deck.pdf` (Playwright Chromium).
+- **Deck:** `presentation/deck_long.html` (then `deck.html`; 28 slides, English, spoken in Czech). Figures come from `src/figures.py` (matplotlib, `requirements.txt`, `.venv` via uv). `presentation/export_pdf.sh` regenerates the figures and writes the PDF (Playwright Chromium).
 - `src/bootstrap.py` refactored into `quality_diffs()` / `cost_diffs()` for reuse; its report is unchanged.
 
 - **Audit of every number in the documents** (at the user's request, after the 55/68 discrepancy). Script: extract the numbers, set aside those that appear in generated reports, recompute the rest from the raw traces. Result:
@@ -195,6 +195,6 @@ Everything that can still be measured from the given data, done before the desig
 - **README.md** written for reviewers; `CLAUDE.md` updated (presentation folder, fact sources).
 
 ## ▶ Where to continue (next session)
-1. The user reviews the deck (`presentation/deck.html`) and README → iterate; re-export with `./presentation/export_pdf.sh`.
+1. The user reviews the decks (`presentation/deck.html` 20 slides, `presentation/deck_long.html` long) and README → iterate; re-export with `./presentation/export_pdf.sh`.
 2. Commit everything, including `presentation/`, when the user asks.
 3. Rehearse: the deck in Czech, the live demo `python3 src/prototype.py --show r036 --answers vega_replay`.

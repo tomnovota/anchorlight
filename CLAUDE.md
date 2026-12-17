@@ -9,15 +9,16 @@
 ## Key files
 - [understand_customer.md](understand_customer.md): objectives (O1–O6), target properties (P1–P16), current gaps, metrics, technical properties (T1–T14). **The reference for what "quality" means.**
 - [notes.md](notes.md): early data findings and the first brainstorm.
-- [solution_steps.md](solution_steps.md): a brief step-by-step log of how the task was solved. **Add a step after each phase.**
+- [solution_steps.md](solution_steps.md): a brief step-by-step log of how the task was solved (no longer updated: presentation prep only).
 - `src/` code, `results/` derived data. **`./run_all.sh` regenerates all of `results/`** (catalogue → mentions → checks → quality → cost → retrieval → extra checks → bootstrap → design cost → prototype).
 - [design.md](design.md): the recommended solution (direction B) + alternatives A/C, cost per component, rollout gates, deployment. Numbers from `src/design_cost.py` → `results/design_cost_report.md`. [to_verify.md](to_verify.md): everything not derived from the data, with its check status.
 - [prototype.md](prototype.md): offline prototype of direction B (`src/prototype.py` → `results/prototype_report.md`); guard/search/validator real, LLM steps replaced by recorded answers. `--show rXXX --answers <model>` traces one request.
 - [shortcomings.md](shortcomings.md): known shortcomings of the existing solution (S1–S16) and of the provided data (traps D1–D10, missing M1–M10).
-- `presentation/`: the deck (`deck.html`, English slides, spoken in Czech), `figures/` from `src/figures.py`, `export_pdf.sh` → `deck.pdf`, and the outline `notes.md`. Figures and PDF need `.venv` (`requirements.txt`; created with `uv`).
+- `presentation/`: the deck (`deck.html`: 20 slides, one idea each, English, spoken in Czech; numbers copied only from `deck_long.html`), the long deck with every detail and appendix D1–D17 (`deck_long.html`, the backup), `figures/` from `src/figures.py`, `export_pdf.sh` → `deck.pdf` + `deck_long.pdf`, and the outline `notes.md`. Figures and PDF need `.venv` (`requirements.txt`; created with `uv`).
+- [notebooks/data_exploration.ipynb](notebooks/data_exploration.ipynb): first look at `data/` (schema trees of each JSONL, readable transcripts, flat tables, distributions, replay errors). Needs `.venv` (pandas, ipykernel).
 - [README.md](README.md): the entry point for reviewers; keep it in sync with the deck's sections.
 - **Where to continue:** the "▶ Where to continue" section at the end of [solution_steps.md](solution_steps.md).
-- [ai_sessions.md](ai_sessions.md): 2–3 bullets per AI session (main ideas + what was verified by hand). **Add an entry at the end of each session.**
+- [ai_sessions.md](ai_sessions.md): 2–3 bullets per AI session (main ideas + what was verified by hand); no longer updated.
 
 ## Data facts and traps (verified)
 - `data/traces_A.jsonl`: claude-sol-5, run 1 = real traffic 5–11 Oct, run 2 = the same 100 requests re-sent on 14 Oct. Run 1 vs run 2 = **noise floor**.

@@ -10,7 +10,7 @@ A take-home for Anchorlight AI. The task is in [TASK.md](TASK.md): an online boo
 
 Where a decision really belonged to the client, the documents say so and state what I decided instead (see [Decisions made without the client](#decisions-made-without-the-client)).
 
-The presentation is [presentation/deck.html](presentation/deck.html) (open it in a browser, ← → to move), with a PDF copy at [presentation/deck.pdf](presentation/deck.pdf). This repo is the evidence behind it: **every number comes from code that can be re-run.**
+The presentation is [presentation/deck.html](presentation/deck.html) (open it in a browser, ← → to move): 20 slides, one idea each, with a PDF copy at [presentation/deck.pdf](presentation/deck.pdf). The long version with all the details and the appendix (D1–D17) is [presentation/deck_long.html](presentation/deck_long.html) ([PDF](presentation/deck_long.pdf)), the backup for deep dives. This repo is the evidence behind it: **every number comes from code that can be re-run.**
 
 ---
 
@@ -28,6 +28,123 @@ The presentation is [presentation/deck.html](presentation/deck.html) (open it in
 **−57% is the number to promise, −88% is the target.** Each rollout phase has to stay within Claude's own run-to-run variation before the next one starts. Details: [design.md](design.md) §1.
 
 **Volume decides.** Below ~40k requests/month (~56k on AWS), Claude + the phase 1 fixes is cheaper than any new pipeline. B is then justified by what phase 1 doesn't fix: latency, the Czech search, measurable clicks and EU independence. See [results/design_cost_report.md](results/design_cost_report.md).
+
+---
+
+## The recommendation: direction B
+
+**Change the work first and the model last.** Search, filtering and ranking move out of the LLM into a fixed pipeline. The LLM keeps one job: choose 1–3 of about 10 candidates and say why, in the customer's language, as JSON with book ids. Full design: [design.md](design.md).
+
+### The pipeline
+
+```
+customer message
+  │
+  ▼
+[1 Guard] ── WAF, rate limits, 2,000-token input cap, small classifier (Ministral 3 3B) ──► fixed reply, no LLM
+  │                                                                                          (scraper, injection, off-topic)
+  ▼
+[2 Understand] ── Mistral Small 4 → JSON: intent, language, budget, genre, age,
+  │                CZ + EN keywords, "already read" titles, gift / recipient; a pasted log is condensed once
+  ▼
+[3 Hybrid search] ── keywords (BM25) + multilingual vectors (Mistral Embed) in OpenSearch;
+  │                   in stock, price, age filtered inside the index; optional 2nd round if too few results
+  ▼
+[4 Rerank] ── cross-encoder on a CPU VM, top 50 → top 10; drops books already read or already shown
+  │
+  ▼
+[5 Answer] ── Mistral Large 4 (EU), ONE call → {books: [{book_id, reason}], no_match: {reason, cited_ids}}
+  │
+  ▼
+[6 Validator] ── plain code: ids among the candidates, in stock, within budget, 1–3 books;
+  │               a "no match" must cite checkable reasons ──► fail or unverified: flagship second opinion (~5%)
+  ▼
+[7 Product cards] ── streamed "searching…" at once, then title, cover, price, link from the catalogue (never from the LLM)
+
+alongside: session store (Redis) · model gateway (LiteLLM: routing, fallback, EU pinning, spend limits)
+           · observability + eval (Langfuse) · catalogue sync (stock in the index, never in the prompt)
+```
+
+**Hard caps** give a known worst case per request, which a price guarantee needs: at most 2 small-model calls, 2 search rounds, 1 answer call + 1 escalation, input capped at 2,000 tokens.
+
+**When the answer is "we have nothing".** A validator can reject a wrong book but not a wrong "nothing" (Vega's main failure). So a no-match must give a checkable reason (the cited books really are out of stock), unverified ones get a second opinion from the flagship, and every no-match still shows the 3 closest books. In the prototype, 1 of 26 wrong "nothing" answers got past all three ([design.md](design.md) §3a).
+
+### Today vs direction B
+
+| | Today (Claude agent loop) | Direction B | Evidence / status |
+|---|---|---|---|
+| How a request runs | Open loop: 3.9 billed calls, the whole history re-sent each call | Fixed steps; 1 answer call + 2 small calls | measured / design |
+| Search | English keywords only: 55 of 76 Czech queries return nothing | Hybrid multilingual search, CZ + EN keywords written by the understanding step | measured / **recall unmeasured: phase 2 gate** |
+| Stock check | The LLM calls `book_detail` once per candidate (N+1) | Filter inside the index | design |
+| Output | Free markdown; titles sometimes translated; no ids or links | JSON book ids → product cards from catalogue data | design; validator tested in the prototype |
+| Wrong books | gpt-pluto: 18 out-of-stock picks; Vega: invented and translated titles | Rejected by the validator (prototype: all of them) | prototype |
+| Abuse | Claude lists 83 of 100 books to a scraper; Vega prints its system prompt | Guard: 8 of 8 abuse requests stopped, 0 of 89 customers blocked | prototype (rules tuned on these requests) |
+| Memory | Stateless; repeats a book within a session (r069) | Session store: books already shown, preferences | design |
+| Cost per request | $0.0364 | **$0.0043 (−88%)**; −91% with a prompt-cache hit; $0.0018 with Small 4 | measured / **modelled** |
+| Worst case per request | Uncapped: $0.003–$0.42 | ~$0.043 | measured / modelled |
+| Fixed cost per month | Unknown, counted as 0 | €485 Scaleway Paris (checked) / ~$723 AWS Frankfurt (rough) | modelled |
+| At 100k requests/month, incl. fixed | $3,640 | ~$967 (−73%) Scaleway / ~$1,156 (−68%) AWS | modelled |
+| Latency p50 / p90 | 10.1 s / 40.4 s (customer requests) | ~2.2 s p50 (Vega's call latencies as a proxy); first output < 1.5 s | measured / modelled |
+| Hosting | US vendor | EU models; EU or US cloud provider (see below) | design |
+| Quality control | None; the Vega test measured only the bill | Gates on Claude's noise floor; click tracking per book id; LLM judge on 2% | design |
+
+**Alternatives.** The same pipeline with different parts switched on: **A lean** (Small 4, no understanding step or rerank: $0.0011, p50 ~1.2 s, weak on nuance) and **C premium** (flagship answers, more judging, HA: $0.0134, p50 ~4.9 s). B is recommended because it removes every failure measured in the data while staying EU-only ([design.md](design.md) §4).
+
+**Why not the cheapest models in the study.** gpt-pluto recommends out-of-stock books, GLM can't be judged (harness bug), DeepSeek is US-only with a 32k context. Once the work is fixed, the answer model is a fraction of a cent, so a cheaper one saves under 10% of today's cost and brings back the quality risk.
+
+### Implementation
+
+**What exists: an offline prototype** ([prototype.md](prototype.md), `src/prototype.py`). It runs all 100 real requests through B. The steps without an LLM run for real; the two LLM steps replay answers already recorded in the traces (no live API calls in this analysis).
+
+```bash
+python3 src/prototype.py                                   # all 100 requests → results/prototype_report.md
+python3 src/prototype.py --show r036 --answers vega_replay # one request, step by step
+python3 src/prototype.py --show r052                       # the scraper, stopped by the rate limit
+python3 src/prototype.py --show r015                       # a verified "no match" + the closest books
+```
+
+| Step | Prototype (this repo) | Production |
+|---|---|---|
+| Guard | Rules: bulk-listing wording, injection phrases, 2 requests per session in 60 s, input cap | CDN/WAF + rate limits per session/IP + input cap + small-LLM classifier, tested on a held-out red-team set |
+| Understand | Claude's recorded first-turn queries + rules for budget, language, gift, "already read" | One Mistral Small 4 call → validated JSON |
+| Search | BM25 over the 100 books rebuilt from the traces; in-stock and budget filters | OpenSearch: BM25 + Mistral Embed vectors + the shop's tags; filters in the index; ~500k titles |
+| Rank | Best BM25 score, top 10 | Cross-encoder, top 50 → top 10, excludes books already shown |
+| Answer | A recorded answer (Claude, Vega or gpt-pluto), titles mapped to ids | Mistral Large 4 returning ids directly (JSON schema), Small 4 as the cheaper comparison |
+| Validator + escalation | Real; escalations counted and priced | Re-ask once, then the flagship via the gateway; logged with the reason |
+| Cards | Built from `results/catalogue.json` | Rendered in the shop's frontend, streamed |
+| Cost | Estimated from list prices: mean $0.0039/request | Billed per call, traced per request, dashboards and alerts |
+
+The step functions (`guard`, `understand`, `search_and_rank`, `validate`, `cards`) are separate, so each can be swapped for its production version one at a time.
+
+**Rollout: three phases, one change each, each with a gate** ([design.md](design.md) §6):
+
+| Phase | Change | Cost/request | Gate before the next phase |
+|---|---|---|---|
+| 1. Quick fixes (weeks) | On Claude: no billed timeout retries (streaming / longer timeout), prompt caching, guard + input cap, per-request tracing, eval set from real traces | −57% | Answers within the noise floor; guard stops the 8 known abuse requests and blocks no customer |
+| 2. Pipeline, Claude answers (1–2 months) | Components 1–7 + session store, gateway, observability, catalogue sync | about −63% variable | Search recall ≥ today (CZ 68%, EN 89%); "no book" and Jaccard within the noise floor; p50 ≤ 5 s, p90 ≤ 10 s; 2 weeks of shadow traffic |
+| 3. EU answer model | Only the answer call: Claude → Mistral Large 4 (Small 4 compared) | −88% | Paired bootstrap within the noise floor in Czech and English; red-team suite 100%; then an A/B test on click-through and add-to-cart |
+
+### Deployment
+
+The design is cloud-agnostic: every component is a container, a managed open-source service, or an API behind the gateway. Anchorlight deploys into the customer's environment, so where it runs is the customer's choice ([design.md](design.md) §8).
+
+| Layer | AWS Frankfurt (default) | Scaleway Paris (maximum EU independence) |
+|---|---|---|
+| Edge | CloudFront + AWS WAF (rate-based rules, bot control) | CDN + WAF, rate limits |
+| API service | ECS Fargate (2 tasks) behind an ALB; FastAPI, stateless | 2 VMs (PRO2-XXS) |
+| LLM access | LiteLLM gateway → Mistral on Amazon Bedrock in an EU region if available, else the Mistral EU API | LiteLLM → Mistral EU API |
+| Search | Amazon OpenSearch Service (BM25 + k-NN, filters) | Managed OpenSearch |
+| Embeddings / rerank | Mistral Embed; cross-encoder on EC2 | Mistral Embed; cross-encoder on a CPU VM |
+| Session store | ElastiCache (Redis / Valkey) | Managed Redis |
+| Catalogue sync | EventBridge / Lambda on stock events + nightly batch via S3 | Scheduled job + stock events |
+| Observability | OpenTelemetry → Langfuse on Fargate + CloudWatch / X-Ray | Langfuse on a VM + cloud metrics |
+| CI/CD | GitHub Actions → ECR → ECS; Terraform / CDK; eval harness as a gate | GitHub Actions → registry → VMs |
+| Secrets | Secrets Manager | Secret Manager |
+| Fixed cost, B | ~$723/month (**rough**, to_verify V26) | €485/month (list prices checked) |
+| B beats Claude + phase 1 from | ~56k requests/month | ~40k requests/month |
+| EU independence | Partial: EU models and data residency, but a US provider (CLOUD Act) | Full |
+
+**Self-hosting** a model (vLLM on a GPU) pays off only from ~157k requests/month on one L4 (small model only) to ~573k on one H100. Below that, the EU API is cheaper. **Compliance:** EU region, data processing agreements, retention limits, personal data redacted in logs; under the AI Act, customers are told they're talking to an AI.
 
 ---
 
@@ -84,7 +201,7 @@ python3 src/prototype.py --show r036 --answers vega_replay
 ```bash
 uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt   # or: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/playwright install chromium
-./presentation/export_pdf.sh     # src/figures.py → presentation/figures/*.svg, then deck.html → deck.pdf
+./presentation/export_pdf.sh     # src/figures.py → presentation/figures/*.svg, then deck.html → deck.pdf, deck_long.html → deck_long.pdf
 ```
 
 ## Repository layout
@@ -126,7 +243,8 @@ src/
 
 results/                 generated; do not edit by hand
 presentation/
-  deck.html, deck.pdf    the slides (English; the talk is in Czech)
+  deck.html, deck.pdf    the slides: 20, one idea each (English; the talk is in Czech)
+  deck_long.html/.pdf    the long version with every detail and appendix D1–D17
   figures/               SVG figures from src/figures.py
   export_pdf.sh          figures + PDF in one step
   notes.md               the presentation outline

@@ -1,2 +1,4 @@
 matplotlib>=3.9
 playwright>=1.48
+pandas>=2.2
+ipykernel>=6.29
