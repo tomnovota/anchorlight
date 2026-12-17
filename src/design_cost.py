@@ -259,6 +259,28 @@ def latency(d, a):
 
 
 # ---------------------------------------------------------------- report
+CZK_PER_USD = 23          # ASSUMPTION (rough exchange rate)
+MARGINS = (0.25, 0.35)    # ASSUMPTION: typical bookshop margin per sale
+
+
+def unit_economics():
+    """Illustrative only: why quality dominates the cost question (understand_customer.md §1.3)."""
+    prices = [b["price"] for b in json.load(open(RESULTS / "catalogue.json", encoding="utf-8"))]
+    med = statistics.median(prices)
+    cost_czk = TODAY * CZK_PER_USD
+    lo, hi = (med * m for m in MARGINS)
+    return ["## 10. Unit economics (illustrative; margin and exchange rate are ASSUMPTIONS)", "",
+            "| quantity | value |", "|---|---|",
+            f"| assistant cost per request today | ${TODAY:.4f} = {cost_czk:.2f} CZK (at {CZK_PER_USD} CZK/USD) |",
+            f"| median catalogue price | {med:.0f} CZK |",
+            f"| margin per sale ({MARGINS[0]:.0%}–{MARGINS[1]:.0%}) | {lo:.0f}–{hi:.0f} CZK |",
+            f"| the assistant pays for itself if it causes a sale in | 1 of {lo / cost_czk:.0f}–{hi / cost_czk:.0f} requests |",
+            f"| a 1 pp drop in conversion costs, per request | {lo / 100:.2f}–{hi / 100:.2f} CZK "
+            f"(vs the whole assistant cost {cost_czk:.2f} CZK) |", "",
+            "A cheaper setup that loses 1 percentage point of conversion loses more margin than the whole "
+            "assistant costs today: quality can't be traded for cost."]
+
+
 def main():
     a = anchors()
     names = list(DIRECTIONS)
@@ -394,6 +416,8 @@ def main():
         out.append(f"| {n} | {steps} | **{sum(parts.values()):.1f} s** |")
     out += ["", "Mistral models use Vega's measured latency as a proxy (TO VERIFY). Step 5 measured the two-call "
             "workflow end to end: Claude p50 6.1 s / p90 7.8 s, Vega p50 1.8 s / p90 2.2 s (results/cost_report.md)."]
+
+    out += ["", *unit_economics()]
 
     report = "\n".join(out) + "\n"
     (RESULTS / "design_cost_report.md").write_text(report, encoding="utf-8")

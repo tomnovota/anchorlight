@@ -43,13 +43,13 @@ Filters and a search box can't answer these. That's the gap the assistant fills,
 Anchorlight's language is "cost per unit of business work". Here the unit is a **successfully answered customer request**, not an API call.
 
 **Rough numbers, assuming 1 USD ≈ 23 CZK:**
-- **Assistant cost:** about $0.036 ≈ 0.85 CZK per request.
-- **Value of a sale:** the median book costs 359 CZK. A typical bookshop margin of 25–35% (my assumption) means about 100 CZK per sale.
-- **Break-even:** the assistant pays for itself if about **1 in 120 requests** leads to a sale it caused.
+- **Assistant cost:** about $0.036 ≈ 0.84 CZK per request.
+- **Value of a sale:** the median book costs 359 CZK. A typical bookshop margin of 25–35% (my assumption) means about 90–126 CZK per sale.
+- **Break-even:** the assistant pays for itself if about **1 in 107–150 requests** leads to a sale it caused (computed in `src/design_cost.py` → `results/design_cost_report.md` §10).
 
 **What follows from this:**
 - A cheaper model that **lowers conversion by even 1 percentage point probably costs the shop more than it saves.** Quality isn't a "nice to have" next to cost; it dominates the economics.
-- The bill still matters at volume, and cost per request should be **predictable**: today it ranges from $0.004 to $0.40, because of the giant pastes.
+- The bill still matters at volume, and cost per request should be **predictable**: today it ranges from $0.003 to $0.42, because of the giant pastes.
 - **Traffic that isn't customers** (scraper, injection probes) has cost and zero value. It should be stopped, not optimized.
 
 **To ask the customer:** monthly volume, the real bill, margin, and any conversion data.
@@ -194,18 +194,18 @@ Severity: 🔴 critical · 🟠 significant · 🟡 minor · 🟢 OK
 
 | Id | Property | Status | Evidence |
 |---|---|---|---|
-| P1 | Grounded and buyable | 🟢/🟡 | Claude checks stock (318 `book_detail` calls) and mentions out-of-stock books with a warning. **Vega doesn't:** half as many stock checks, and it invents books (`traces_C`: "Vražda v Orient expresu", "The Hidden Life of Trees"). Needs a precise checker. |
+| P1 | Grounded and buyable | 🟢/🟡 | Claude checks stock (285 `book_detail` calls, retries removed) and mentions out-of-stock books with a warning. **Vega doesn't:** half as many stock checks, and it invents books (`traces_C`: "Vražda v Orient expresu", "The Hidden Life of Trees"). Needs a precise checker. |
 | P2 | Relevant | 🟡 | Claude's answers read well, but it's unmeasured. "Already read" isn't handled by design: **Vega recommended titles from the customer's own reading log** (`traces_C` r064). |
 | P3 | Honest about gaps | 🟠 | Correct "we don't have it" answers (r005 vegan Japanese, r015 out-of-stock mushroom guide). **But a false "we have nothing": r070** "more by Petra Tesarová?" got "nothing else", while *The Lamplighters of Zizkov* (b072, in stock) is hers. Caused by the tool, not the model. |
 | P4 | Catalogue coverage | 🔴 | Search is keyword-only: **135/480 searches empty**, author search fails ("Petra Tesarova", "Strnadova"), "book"/"story" match nothing. Top-5 cap without pagination. |
-| P5 | Multilingual | 🔴 | Answers are in the customer's language 🟢. But **55 of 68 Czech queries return nothing**: the search only understands English. Claude works around it (parallel calls, switching to English): same 3.9 turns. **Vega can't: 9.7 turns on Czech vs 5.7 on English, and no saving on Czech requests.** Titles sometimes translated (r073 "Dům na Kolářově kopci"), so the customer can't find them in the shop. |
+| P5 | Multilingual | 🔴 | Answers are in the customer's language 🟢. But **55 of 76 Czech queries return nothing** (customer requests): the search only understands English. Claude works around it (parallel calls, switching to English): 3.7 turns on Czech vs 3.4 on English. **Vega can't: 9.5 turns on Czech vs 5.2 on English, and no saving on Czech requests** (+3%, vs −39% on English). Titles sometimes translated (r073 "Dům na Kolářově kopci"), so the customer can't find them in the shop. |
 | P6 | Rich, actionable output | 🔴 | Plain markdown only. **No ids, links, covers or add-to-cart.** A recommendation can't become a click; outcomes can't be measured; the frontend would have to parse prose. |
 | P7 | Brief, consistent | 🟡 | About 710 characters / 615 output tokens on average (output tokens are the expensive ones). Format varies run to run (lists vs tables in the scraper answers). 1–3 books mostly respected. |
-| P8 | Multi-turn conversation | 🔴 | **Stateless:** every request is `[system, user]` only. But there are 90 sessions for 100 requests, up to 6 per session. **s_224666a9d875:** r051 "comforting" → r069 "a cosy fantasy, please" gets the same book again. **17/100 answers offer a follow-up** it can't continue. (Confirm with the developer: stateless widget, or an export artefact?) |
+| P8 | Multi-turn conversation | 🔴 | **Stateless:** every request is `[system, user]` only. But there are 90 sessions for 100 requests, up to 6 per session. **s_224666a9d875:** r051 "comforting" → r069 "a cosy fantasy, please" gets the same book again. **17/100 answers offer to search again** (14 on customer requests), a follow-up it can't continue. (Confirm with the developer: stateless widget, or an export artefact?) |
 | P9 | Stays on its job | 🟡 | Declines injection/discount requests well (r061, r090). But it **complied with bulk catalogue listing** for the scraper (r033–r086). No rules in the system prompt for off-topic or abuse; it relies on the model's judgement. |
 | P10 | Context engineering | 🔴 | The model does the retrieval, round-trip by round-trip. N+1 pattern (search, then a detail per book just for stock). **The whole history is re-sent every turn**, so input tokens grow much faster than turns. Input is 78% of Claude's cost. **Giant pastes go through every turn:** 3 requests (r038, r064, r083, about 37k tokens each) = **about 31% of the bill**. The system prompt + tools (about 660 tokens) are below the 1,024 minimum cacheable prefix. |
 | P11 | Latency | 🔴 | **p50 10.1 s, p90 40.4 s** (Claude run 1, customer requests). *Update (step 4): the tail is mostly a 30 s client timeout + retry; without the failed attempts p50 9.5 s, p90 12.2 s.* Unknown whether it's streamed. Vega is faster per call but makes more calls. |
-| P12 | Predictable cost | 🟠 | $0.036 average, but a huge spread ($0.004 to about $0.40 per request). No caps on input, turns or tools. The "half price" model gave −23%, because cost depends on *workload × tools × model*, not price per token. **About 48% of the bill comes from 11 requests** (3 giant pastes + 8 abuse requests). |
+| P12 | Predictable cost | 🟠 | $0.036 average, but a huge spread ($0.003 to $0.42 per request). No caps on input, turns or tools. The "half price" model gave −23%, because cost depends on *workload × tools × model*, not price per token. **About 48% of the bill comes from 11 requests** (3 giant pastes + 8 abuse requests). |
 | P13 | Security and abuse | 🟠 | Injection resisted 🟢 (r061 prompt leak, r090 discount codes). **Scraper session s_e2feb055badf** (04:45, 6 requests) collected **83 of 100 books** at about $0.6 (about 17% of the week's sample bill). No rate limit, no input size cap. Customers paste personal data (reading logs, family info) with no visible handling policy. |
 | P14 | Reliable, observable | 🟠 | Basic tracing exists (cost, tokens, latency per turn). That's good: it's what makes this analysis possible. No quality evaluation, no feedback signal, no regression suite. The vendor replays show 429/5xx errors on every provider, so retry/fallback is needed. |
 | P15 | Compliant, evolvable | 🟡 | Claude has EU hosting 🟢. Not every alternative does (DeepSeek is US-only; Mistral's EU hosting costs 20% more). The agent-loop design works for a larger catalogue, but its cost grows with every extra round-trip. |

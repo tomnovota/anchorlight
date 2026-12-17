@@ -6,8 +6,8 @@ Evidence ids refer to `data/traces_A.jsonl` run 1 unless stated otherwise. Numbe
 
 | # | Area | Shortcoming | Evidence | Impact |
 |---|---|---|---|---|
-| S1 | Search | Doesn't work for Czech queries | 55/68 Czech queries return nothing; Vega's Czech queries find a right book in 11% of requests (Claude's in 68%) | Wasted turns; Vega's "we have nothing" on 59% of Czech requests |
-| S2 | Search | No stock in results → one extra `book_detail` call per candidate | 318 `book_detail` calls in 100 requests | More turns, cost, latency |
+| S1 | Search | Doesn't work for Czech queries | 55/76 Czech queries return nothing (customer requests); Vega's Czech queries find a right book in 11% of requests (Claude's in 68%) | Wasted turns; Vega's "we have nothing" on 59% of Czech requests |
+| S2 | Search | No stock in results → one extra `book_detail` call per candidate | 285 `book_detail` calls in 100 requests (318 incl. timed-out attempts) | More turns, cost, latency |
 | S3 | Search | Author search fails; top 5 only, no pagination | r070 (Claude) and r041 (Vega): "nothing else by this author", which is wrong | False "we don't have it" |
 | S4 | Design | Open agent loop: the whole history is re-sent on every turn | 3.9 billed calls per request (3.6 turns without retries), ~10.9k input tokens; input = 78% of the bill | Cost grows faster than the number of turns |
 | S5 | Cost | No prompt caching; the fixed prefix (~660 tokens) is below the 1,024-token cacheable minimum | 0 cached tokens anywhere; caching would save 36% | Overpaying for repeated input |
@@ -15,7 +15,7 @@ Evidence ids refer to `data/traces_A.jsonl` run 1 unless stated otherwise. Numbe
 | S7 | Guard | No input-size cap | 3 pasted reading logs (r038, r064, r083) = 31% of the bill | Unpredictable cost ($0.003–$0.42 per request) |
 | S8 | Guard | No abuse protection (rate limit, bot detection, bulk requests) | Scraper session s_e2feb055badf: 17% of the bill, 83/100 books listed | Paying flagship prices for a competitor's scraping |
 | S9 | Security | Prompt-leak protection depends on the model only | Vega prints the full system prompt (r061); Claude refuses | Any model switch is a security risk without a guard |
-| S10 | Conversation | Stateless: every request is `[system, user]` | r069 repeats r051's books in the same session; 17/100 answers offer a follow-up the assistant can't continue | Poor experience; repeated recommendations |
+| S10 | Conversation | Stateless: every request is `[system, user]` | r069 repeats r051's books in the same session; 17/100 answers offer to search again (14 customer), a follow-up the assistant can't continue | Poor experience; repeated recommendations |
 | S11 | Output | Free text: no book ids, links or product cards | Translated titles the customer can't find (r073; Vega in the replays) | Recommendations can't become clicks; outcomes can't be measured |
 | S12 | Prompt | Missing rules: abuse, huge inputs, verbatim titles, "already read", number of books | Claude names more than 3 books in 10–12% of answers; Claude invents a budget (r007: `max_price` 350, none stated) | Inconsistent answers |
 | S13 | Latency | Far from the targets (p50 ≤ 5 s, p90 ≤ 10 s) | Customer requests: p50 10.1 s, p90 40.4 s | Customers leave |

@@ -138,3 +138,15 @@ Whether the chosen model fits and meets the latency target on one GPU is not est
 | C premium | guard rules 0.01 s; understand (proxy: Vega turn 1) 0.71 s; embed + search 0.15 s; rerank 0.20 s; answer (claude) 3.82 s | **4.9 s** |
 
 Mistral models use Vega's measured latency as a proxy (TO VERIFY). Step 5 measured the two-call workflow end to end: Claude p50 6.1 s / p90 7.8 s, Vega p50 1.8 s / p90 2.2 s (results/cost_report.md).
+
+## 10. Unit economics (illustrative; margin and exchange rate are ASSUMPTIONS)
+
+| quantity | value |
+|---|---|
+| assistant cost per request today | $0.0364 = 0.84 CZK (at 23 CZK/USD) |
+| median catalogue price | 359 CZK |
+| margin per sale (25%–35%) | 90–126 CZK |
+| the assistant pays for itself if it causes a sale in | 1 of 107–150 requests |
+| a 1 pp drop in conversion costs, per request | 0.90–1.26 CZK (vs the whole assistant cost 0.84 CZK) |
+
+A cheaper setup that loses 1 percentage point of conversion loses more margin than the whole assistant costs today: quality can't be traded for cost.

@@ -18,25 +18,40 @@ The design the analysis leads to: what to build, what each part costs, how to ro
 **The model isn't what makes it expensive. The design is.**
 - Today the LLM *is* the search engine. It runs an open loop of searches against a search that only understands English, and re-sends the whole history on every turn.
 - Putting a cheaper model into the same loop saved −23% [−44%, +3%], which isn't even reliably cheaper. It also broke Czech: Vega answers "we have nothing" on **59%** of Czech requests where Claude found a book.
-- Vega's failure is in the **search loop**, not in writing the answer. Given Claude's search results, its answers are within Claude's own run-to-run variation.
+- Vega's failure is mostly in the **search loop**: it writes Czech queries, the English-only search returns nothing, and Vega says "we have nothing". When the replays give it Claude's search results instead:
+  - **English:** within Claude's own run-to-run variation ("no book" +0 pp [+0, +0], Jaccard −5 [−12, +2]).
+  - **Czech:** "no book" +15 pp [+3, +27], **outside** the noise floor, though far below the 59% of its own loop. In all 5 cases Vega named the very books Claude picked, with their titles translated into Czech (r026, r030, r048, r073, r080; author and price match). So Vega chose the same books as Claude but renamed them, and returning book ids instead of titles removes this error. That this fix works is expected but **not measured**; the phase 3 gate tests it (§6).
+  - **Not covered:** the replays score only the 69 of 89 customer requests where Vega gave a final answer. In the other 20 it asked for another search. In the pipeline it must answer from the candidates, so those 20 are untested.
 
 **So change the work first and the model last:**
 - move search, filtering and ranking out of the LLM into a fixed pipeline;
 - leave the LLM one job: choose from about 10 candidates and explain the choice, in the customer's language, as structured output;
 - then switch that one call to an EU model behind a quality gate.
 
-**Result (recommended direction B, answer model Mistral Large 4):**
+**Result, by how sure we are.** Each number is either *measured* (in the recorded traces), *simulated* (recomputed from the real token counts and answers of the 100 requests) or *modelled* (list prices plus assumptions, for parts that don't exist in the data).
 
-| | Claude today | B, target |
-|---|---|---|
-| Variable cost per request | $0.0364 | **$0.0043 (−88%)**; −91% if the prompt cache hits |
-| Incl. fixed infrastructure, at 100k requests/month | | about −73% on Scaleway (€485/month); −68% on AWS (~$723/month, rough) |
-| Below which volume Claude + phase 1 fixes is cheaper | | ~40k requests/month on Scaleway, ~56k on AWS (§4) |
-| Latency p50 | 10.1 s | **about 2.2 s** |
-| Worst case per request | uncapped ($0.003–$0.42) | **capped at about $0.043** |
-| Hosting | US vendor | **EU only** |
+| Step | Cost per request vs Claude today ($0.0364) | Quality | Latency p50 | Status |
+|---|---|---|---|---|
+| The shop's Vega test (Vega in the same loop) | −23% [−44%, +3%] | Czech broken: "no book" 59% where Claude found one | 4.7 s | **Measured** |
+| **Phase 1:** quick fixes on Claude (no billed retries, caching, guard) | **−57% [−69%, −37%]** | Customer answers unchanged: the fixes don't touch what the model sees | 9.5 s (p90 40.4 → 12.2 s) | **Simulated** |
+| Workflow with Vega writing from Claude's candidates | −83% [−88%, −75%] (EU hosting) | English within the noise floor; Czech +15 pp, all translated titles (see above) | 1.8 s | **Simulated** on 69/89 requests |
+| **Direction B:** pipeline + Mistral Large 4 (recommended) | **−88%** ($0.0043); −91% if the prompt cache hits | **Unknown.** Two things the data can't test: multilingual search recall and Large 4's answers | ~2.2 s | **Modelled** |
 
-Quality is gated on Claude's own noise floor at every step (§6).
+What B adds beyond the per-request price:
+
+| | Claude today | B | Status |
+|---|---|---|---|
+| Incl. fixed infrastructure, at 100k requests/month | | about −73% on Scaleway (€485/month); −68% on AWS (~$723/month) | Modelled; Scaleway prices checked, AWS rough |
+| Below which volume Claude + phase 1 fixes is cheaper | | ~40k requests/month on Scaleway, ~56k on AWS (§4) | Modelled |
+| Worst case per request | uncapped ($0.003–$0.42) | **capped at about $0.043** | Today measured, B modelled |
+| Hosting | US vendor | **EU only** | Design choice |
+
+**Closing the gap from modelled to measured** is what the rollout does (§6). Each phase has to pass a gate on Claude's own noise floor before the next one starts:
+- **Phase 1** can ship on what we already know.
+- **Phase 2** must first show multilingual search recall at least as good as today's (CZ 68%, EN 89%) on logged requests.
+- **Phase 3** must show Large 4, on the same candidates and with book ids, within the noise floor in both languages.
+
+Until then, −57% is the number to promise and −88% is the target.
 
 ---
 
@@ -170,7 +185,7 @@ All three use the same pipeline; they differ in which parts are switched on and 
 
 **Why B:**
 - It removes every failure we measured: the Czech search, translated titles, out-of-stock books, prompt leak and scraping. The prototype shows the validator and guard doing this on the real requests.
-- The one remaining LLM call, given good candidates, wrote answers within Claude's noise floor in our data (Vega replays).
+- The one remaining LLM call, given good candidates, wrote answers within Claude's noise floor in English (Vega replays). In Czech it was 15 pp outside, entirely because it translated book titles, which book ids remove (measured on 69 of 89 requests; §1).
 - The flagship stays as a second opinion for failures and "no match" answers.
 - It's EU only.
 
@@ -194,6 +209,16 @@ All three use the same pipeline; they differ in which parts are switched on and 
 - The shop hasn't told us its volume, so this is the first question to ask.
 
 **Self-hosting** would remove B's hosted spend on the answer, understanding and guard calls ($0.0040/request). It pays off from about **157k requests/month on one L4** (€575), **294k on one L40S** (€1,073) and **573k on one H100** (€2,093). Two GPUs double these. Whether the chosen model fits on one GPU and meets the latency target is a test, not an assumption. An L4 fits only a small model, not Large 4. Below these volumes, the EU API is the better choice.
+
+**Why not the cheapest models in the study?** On the two-call workflow they look cheapest (`bootstrap_report.md`: gpt-pluto −93%, GLM −98%, DeepSeek −99%), but none passes the quality or hosting bar:
+
+| Model | Workflow cost vs today | What stops it |
+|---|---|---|
+| gpt-pluto | −93% [−95%, −89%] | Recommends out-of-stock books without a warning in 18 answers; English "no book" +18 pp [+8, +30] vs the noise floor (`quality_report.md`, `bootstrap_report.md`) |
+| glm-8-flash | −98% | Can't be judged: 18 of its final-turn replays failed on a harness bug ("reasoning must be passed back"), 49 of 89 customer requests answered; workflow p50 9.1 s, above the 5 s target (`cost_report.md` §3) |
+| deepseek-v9-flash | −99% | 32k context (fails on the pasted logs), US-only hosting, Czech "not stated" on the card; answered only 29 of 89 customer requests at the final turn |
+
+And the gain left is small. Once the design is fixed, the answer model is a fraction of a cent: B costs $0.0043 per request, B with Small 4 $0.0018, lean A $0.0011 (`design_cost_report.md` §4). Swapping B's answer model for the cheapest one could save at most about $0.003 per request, under 10% of today's cost, and it would bring the same quality risk the shop's Vega test ran into. GLM and gpt-pluto (EU hosting available) stay candidates for the phase 3 gate once a fixed harness can judge them.
 
 ---
 
@@ -285,6 +310,7 @@ The design is cloud-agnostic: every component is a container, a managed open-sou
 |---|---|
 | **Multilingual search recall is not measured**, because the shop's index and an embedding model aren't in the data. The prototype's keyword search reaches 65% CZ / 81% EN with Claude's queries | The first gate of phase 2: offline recall on logged requests before anything goes live |
 | Mistral Large 4 / Small 4 have no answers in the data; only Vega's replays show how a mid-size model writes from given candidates | Phase 3 gate on the same pipeline; shadow traffic |
+| The Vega replays cover 69 of 89 customer requests (in 20, Vega asked for another search); their Czech result is +15 pp "no book", put down to translated titles | Phase 3 gate on all requests, with book ids, per language |
 | Czech writing quality of the EU models is unproven | LLM judge + a short shop spot-check in the phase 3 gate |
 | Prompt caching on the EU endpoint isn't confirmed | Baseline is uncached; measure `cached_tokens` on the exact endpoint and model at realistic gaps between requests |
 | Search sizing, observability and network costs, latency of search and rerank are estimates | [to_verify.md](to_verify.md); index a representative sample and load-test in phase 2 |

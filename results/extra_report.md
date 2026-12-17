@@ -35,3 +35,21 @@ Replays: only where the model returned a final answer (n/a otherwise).
 | replay:gpt-pluto | no | no | 0 books in 0/6 answered |
 | replay:deepseek-v9-flash | no | no | 0 books in 1/6 answered |
 | replay:glm-8-flash | no | no | 0 books in 0/6 answered |
+
+## Facts quoted in the documents (full runs)
+
+| fact | Claude run 1 | Vega |
+|---|---|---|
+| searches returning nothing, all requests | 135 of 480 (28%) | 337 of 436 (77%) |
+| Czech-language queries returning nothing, customer requests (query language by `checks.language`) | 55 of 76 (72%) | 200 of 211 (95%) |
+| English-language queries returning nothing, customer requests | 33 of 213 (15%) | 95 of 171 (56%) |
+| `book_detail` (stock) calls, retries removed | 285 (318 incl. timed-out attempts) | 158 (163 incl. timed-out attempts) |
+| answers offering to search again (a follow-up it can't continue) | 17 of 100 (14 customer): r002, r005, r014, r016, r035, r046, r058, r059, r061, r075, r077, r090, r093, r095, r097, r098, r099 | 0 of 100 (0 customer):  |
+| cost per request, min to max | $0.0031 to $0.4170 | $0.0013 to $0.7430 |
+
+### The rebuilt catalogue (results/catalogue.json)
+
+- 100 books; out of stock 19, stock unknown 3
+- prices 159–649 CZK, median 359 CZK
+- 6 genres: non-fiction 18, crime 17, science-fiction 17, historical 17, fantasy 16, children 15
+- sessions: 90 for 100 requests (run 1)

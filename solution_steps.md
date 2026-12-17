@@ -36,12 +36,12 @@
 - Defined why the bookshop has an assistant, and its objectives, which give the metrics.
 - Described the target assistant as properties, independent of any technology (P1–P15).
 - Checked the current solution against the same properties, with evidence from the traces:
-  - The search understands only English keywords: 55 of 68 Czech queries return nothing.
+  - The search understands only English keywords: 55 of 76 Czech queries return nothing (first counted as 55 of 68; corrected in step 7).
   - The assistant is stateless, though customers send several messages per session.
   - Plain-text output with no links or ids.
   - Scraper and injection traffic.
   - A median latency of 10 s.
-- Key insight: Vega is −54% on English requests but saves nothing on Czech ones. The model is compensating for weak tools, so "what work is the shop paying for?" comes before "which model?".
+- Key insight: Vega saves on English requests but nothing on Czech ones (first scan: −54% vs 0%, with the scraper counted as English; on customer requests only −39% vs +3%, step 5). The model is compensating for weak tools, so "what work is the shop paying for?" comes before "which model?".
 - Linked every property to a metric and a test (offline vs online).
 - Added personalization (P16: none today, but customers paste reading logs themselves; gift requests need care), and turned the properties into technical building blocks (T1–T14), including a recommender in front of the LLM.
 - Set up `CLAUDE.md` and git. Decision: **no live API**; analysis only from the repo data, with simulations where needed.
@@ -182,16 +182,19 @@ Everything that can still be measured from the given data, done before the desig
 - `src/design_cost.py` now prices both clouds.
 - Time: ~0.5 h (with 6b's no-match follow-up)
 
-## ▶ Where to continue (next session): step 7
-**Goal:** the presentation (Czech, 75 min) + the submission package.
-1. **README.md** for the package: what's in the repo, how to run it (`./run_all.sh`), the reading order (TASK → understand_customer → shortcomings → results → design → prototype).
-2. **Choose 2–3 deep topics** for the in-depth questions. Proposed: quality without labels (noise floor), why Vega didn't save 50% (turns, Czech, search), cost and latency of the design (incl. the volume break-even); the prototype's `--show` as a live demo.
-3. Presentation outline (the user's `presentation/` folder: don't touch unless asked).
+## 7. Review, presentation and submission package
+- **Review against the raw data:** `run_all.sh` reproduces `results/` byte for byte; costs, retries (7.5%), zero caching, the r061 leak and the Czech "no book" mechanism re-checked from the raw traces.
+- **design.md §1 rewritten** as measured / simulated / modelled. The Czech claim corrected: given Claude's search results, Vega is +15 pp "no book" [+3, +27] in Czech, outside the noise floor; all 5 cases are Claude's own picks with translated titles (checked). The replays cover 69/89 requests.
+- **Deck:** `presentation/deck.html` (28 slides, English, spoken in Czech). Figures come from `src/figures.py` (matplotlib, `requirements.txt`, `.venv` via uv). `presentation/export_pdf.sh` regenerates the figures and writes `presentation/deck.pdf` (Playwright Chromium).
+- `src/bootstrap.py` refactored into `quality_diffs()` / `cost_diffs()` for reuse; its report is unchanged.
 
-4. **Submission package** (send the day before the interview): the repo (code, `results/`, documents) + the presentation. Decide whether `presentation/` goes into the repo; it was left out of the commits so far.
+- **Audit of every number in the documents** (at the user's request, after the 55/68 discrepancy). Script: extract the numbers, set aside those that appear in generated reports, recompute the rest from the raw traces. Result:
+  - most early facts reproduce (135/480 empty searches, 660-token prefix, 90 sessions, 16 gift requests, 35/30/24 Vega "no book" counts, 87/100 shared books, retries 28 = 7.5%, replay errors);
+  - corrected: "55 of 68" → **55 of 76** Czech queries; 318 → **285** `book_detail` calls (318 included the calls inside timed-out attempts); Vega "−54% on English" → **−39%** on customer requests (the first scan counted the scraper as English); cost spread → **$0.003–$0.42**; "17 answers end with an offer" confirmed as **17 offer to search again** (14 customer);
+  - these facts are now computed in `src/extra_checks.py` (a new section of `results/extra_report.md`). No conclusion changed.
+- **README.md** written for reviewers; `CLAUDE.md` updated (presentation folder, fact sources).
 
-**State at the end of session 5:**
-- Everything is committed (`Design, cost model and offline prototype…`) except `presentation/`.
-- About 12 h used of the ~12 h budget; step 7 remains (estimate 2 h).
-
-The consistency pass is done; re-check only if numbers change (after `./run_all.sh`). The user still has to check the open items in [to_verify.md](to_verify.md) (⬜/🟡). Decided by the user: README, deep topics and the presentation are discussed in a **new session**.
+## ▶ Where to continue (next session)
+1. The user reviews the deck (`presentation/deck.html`) and README → iterate; re-export with `./presentation/export_pdf.sh`.
+2. Commit everything, including `presentation/`, when the user asks.
+3. Rehearse: the deck in Czech, the live demo `python3 src/prototype.py --show r036 --answers vega_replay`.

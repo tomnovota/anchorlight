@@ -84,7 +84,7 @@ Vocabulary from the job ad to reuse: *cost per unit of business work, replay, ev
 - The design forces an **N+1 pattern**: one search, then one detail call per candidate *just to check stock*.
 - **Search is English keyword matching, not semantic search:**
   - 135 of 480 searches in run 1 came back empty.
-  - **55 of the 68 Czech-language queries returned nothing** ("pivo", "ptáci", "cestování časem").
+  - **55 of the 76 Czech-language queries on customer requests returned nothing** (72%; `results/extra_report.md`) ("pivo", "ptáci", "cestování časem").
   - Author searches fail ("Petra Tesarová", "Strnadova").
   - A generic word like "book" matches nothing.
 - **Genres are a fixed enum of 6.** `non-fiction` is a catch-all for cookbooks, guides, language textbooks, etc.
@@ -94,14 +94,14 @@ Vocabulary from the job ad to reuse: *cost per unit of business work, replay, ev
 - Every request starts with exactly `[system, user]`. **No earlier conversation is ever passed in.**
 - But there are **90 sessions for 100 requests**: customers *do* send several messages in one session.
   - s_224666a9d875: r051 "rough month, something comforting", then 6 minutes later r069 "A cosy fantasy, please". The assistant has no memory of the first message and recommends the same book again.
-- 17 of 100 answers end with an offer ("If you'd like, I can…", "Pokud chcete…"). **The assistant promises a conversation it can't continue.**
+- 17 of 100 answers offer to search again (14 of them on customer requests; "I can search for…", "můžu zkusit najít…"; `results/extra_report.md`). **The assistant promises a conversation it can't continue.**
 - ⚠ Hypothesis to confirm with the developer: either the widget really is stateless, or the export dropped the history.
 
 ### 2.3 Output
 - Free-form markdown, about 710 characters on average, with bold titles.
 - **No links, no book ids, no product cards, no add-to-cart.** The shop can't turn a recommendation into a click, or measure whether it sold anything.
 - Claude sometimes translates titles into Czech ("Dům na Kolářově kopci"), so a customer can't find that title in the shop.
-- Latency: **19 s on average** (Claude, run 1). That's long for a website widget. Is the answer streamed? Unknown.
+- Latency: **19.1 s mean** over all 100 requests (Claude, run 1); on customer requests p50 10.1 s, p90 40.4 s (`results/cost_report.md`). That's long for a website widget. Is the answer streamed? Unknown.
 
 ### 2.4 Who actually uses it (traffic profile, run 1 = real week, 5–11 Oct)
 - **Real customers (about 89%):** gifts, a mood, a genre, a budget. About 40% write in Czech, 60% in English. Traffic comes at all hours, mostly afternoon and evening.
@@ -169,11 +169,13 @@ Why they expected half: Vega's per-token price is about 52% of Claude's.
 
 **The headline finding:**
 
-| Segment (excluding the 3 giant pastes) | Claude cost/request | Vega cost/request | Vega turns |
+| Segment (first scan: all requests except the 3 giant pastes, so the 6 scraper requests count as English) | Claude cost/request | Vega cost/request | Vega calls |
 |---|---|---|---|
 | English requests (58) | $0.029 | $0.013 (**−54%** ✔ the expectation holds) | 5.7 |
 | Czech requests (39) | $0.021 | $0.022 (**no saving**) | **9.7** |
 | Whole sample | $3.64 | $2.81 (**−23%**) | 7.3 |
+
+*Corrected later (step 5, `results/cost_report.md`): on **customer requests only**, Vega is **−39%** on English ($0.0211 → $0.0129, 5.2 turns) and **+3%** on Czech ($0.0217 → $0.0224, 9.5 turns). The −54% above is inflated by the scraper, which is cheap on Vega. The conclusion holds.*
 
 So the saving didn't fail because of the model's price. It failed because of the **workload and the tools**:
 - Czech queries against an English keyword search cause failed searches, and Vega retries one search per turn, because it can't make several tool calls in one turn.
@@ -221,7 +223,7 @@ Principles to show along the way:
 
 ## Appendix — early data facts (for later phases)
 - Cached tokens = 0 everywhere. A simulation suggests caching would save about 33% on Claude and about 56% on Vega (early estimate; final numbers in `results/cost_report.md`). The system prompt + tools (about 660 tokens) are under the 1,024-token minimum, so turn 1 can't be cached.
-- Claude: input is about 78% of cost, output 615 tokens on average. Vega: 7.3 calls, 18.8k input tokens on average, 163 `book_detail` calls vs Claude's 318.
+- Claude: input is about 78% of cost, output 615 tokens on average. Vega: 7.3 calls, 18.8k input tokens on average, 158 `book_detail` calls vs Claude's 285 (163 vs 318 if the calls inside timed-out attempts are counted; `results/extra_report.md`).
 - Replays: 359 turns × 4 models, each turn re-sent with Claude's run-1 history. GLM has 44 "reasoning must be passed back" errors (a harness bug). DeepSeek has 10 context-overflow errors. All models have scattered 429/5xx errors.
 - Stock and prices didn't change between runs (checked).
 - Run 1 = real traffic 5–11 Oct; run 2 = batch on 14 Oct; Vega = batch on 20 Oct.

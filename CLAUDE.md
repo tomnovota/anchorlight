@@ -14,7 +14,8 @@
 - [design.md](design.md): the recommended solution (direction B) + alternatives A/C, cost per component, rollout gates, deployment. Numbers from `src/design_cost.py` → `results/design_cost_report.md`. [to_verify.md](to_verify.md): everything not derived from the data, with its check status.
 - [prototype.md](prototype.md): offline prototype of direction B (`src/prototype.py` → `results/prototype_report.md`); guard/search/validator real, LLM steps replaced by recorded answers. `--show rXXX --answers <model>` traces one request.
 - [shortcomings.md](shortcomings.md): known shortcomings of the existing solution (S1–S16) and of the provided data (traps D1–D10, missing M1–M10).
-- `presentation/`: the user's own folder; don't touch unless asked.
+- `presentation/`: the deck (`deck.html`, English slides, spoken in Czech), `figures/` from `src/figures.py`, `export_pdf.sh` → `deck.pdf`, and the outline `notes.md`. Figures and PDF need `.venv` (`requirements.txt`; created with `uv`).
+- [README.md](README.md): the entry point for reviewers; keep it in sync with the deck's sections.
 - **Where to continue:** the "▶ Where to continue" section at the end of [solution_steps.md](solution_steps.md).
 - [ai_sessions.md](ai_sessions.md): 2–3 bullets per AI session (main ideas + what was verified by hand). **Add an entry at the end of each session.**
 
@@ -40,6 +41,7 @@
 - Vega prints its system prompt on r061 (full run and replay). Claude lists 83/100 books to the scraper.
 - Error bars: `results/bootstrap_report.md`. The shop's Vega test is −23% [−44%, +3%], not reliably cheaper.
 - Prompt caching is unused everywhere. Search is English keyword-only (Czech queries mostly return nothing).
+- Document facts about today's assistant (empty searches: Czech 55/76 on customer requests; `book_detail` calls 285, 318 with timed-out attempts; 17/100 answers offer to search again; cost $0.003–$0.42 per request) come from `src/extra_checks.py` → `results/extra_report.md`. **Any new number in a document needs a source in code** (step 7 audit found early hand counts that drifted).
 
 ## Working rules
 - **No live LLM API calls.** All analysis uses the data in this repo only. Anything that would need new model runs is a simulation, or is stated as a next step.
