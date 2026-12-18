@@ -10,7 +10,7 @@ A take-home for Anchorlight AI. The task is in [TASK.md](TASK.md): an online boo
 
 Where a decision really belonged to the client, the documents say so and state what I decided instead (see [Decisions made without the client](#decisions-made-without-the-client)).
 
-The presentation is [presentation/deck.html](presentation/deck.html) (open it in a browser, ← → to move): 20 slides, one idea each, with a PDF copy at [presentation/deck.pdf](presentation/deck.pdf). The long version with all the details and the appendix (D1–D17) is [presentation/deck_long.html](presentation/deck_long.html) ([PDF](presentation/deck_long.pdf)), the backup for deep dives. This repo is the evidence behind it: **every number comes from code that can be re-run.**
+The presentation is [presentation/deck.html](presentation/deck.html) (open it in a browser, ← → to move): 19 slides, one idea each, plus one backup slide on deployment, with a PDF copy at [presentation/deck.pdf](presentation/deck.pdf). The long version with all the details and the appendix (D1–D17) is [presentation/deck_long.html](presentation/deck_long.html) ([PDF](presentation/deck_long.pdf)), the backup for deep dives. This repo is the evidence behind it: **every number comes from code that can be re-run.**
 
 ---
 
@@ -128,6 +128,17 @@ The step functions (`guard`, `understand`, `search_and_rank`, `validate`, `cards
 
 The design is cloud-agnostic: every component is a container, a managed open-source service, or an API behind the gateway. Anchorlight deploys into the customer's environment, so where it runs is the customer's choice ([design.md](design.md) §8).
 
+![Request flow of the deployed design](presentation/figures/request_flow.svg)
+
+One customer message, step by step:
+1. **Front door** (CDN + firewall): rate limits and bot rules stop scrapers before any LLM call is paid.
+2. **Our code** (API service, 2 stateless containers behind a load balancer): runs the pipeline from guard to validator and returns book cards.
+3. **Search** (OpenSearch): keywords + multilingual vectors, so Czech queries find English-described books; only in-stock books.
+4. **Memory** (Redis): books already shown in this chat; entries expire.
+5. **LLM gateway** (LiteLLM): every model call goes through it; switching the model is configuration; spend limits and fallback live here.
+6. **Catalogue sync**: stock and price changes from the shop's database reach the index on every change, plus a nightly full copy.
+7. **Tracing** (Langfuse): cost, latency and clicks per request, for the quality gates and the price guarantee.
+
 | Layer | AWS Frankfurt (default) | Scaleway Paris (maximum EU independence) |
 |---|---|---|
 | Edge | CloudFront + AWS WAF (rate-based rules, bot control) | CDN + WAF, rate limits |
@@ -243,7 +254,7 @@ src/
 
 results/                 generated; do not edit by hand
 presentation/
-  deck.html, deck.pdf    the slides: 20, one idea each (English; the talk is in Czech)
+  deck.html, deck.pdf    the slides: 19 + 1 backup, one idea each (English; the talk is in Czech)
   deck_long.html/.pdf    the long version with every detail and appendix D1–D17
   figures/               SVG figures from src/figures.py
   export_pdf.sh          figures + PDF in one step

@@ -174,7 +174,8 @@
 <section>
   <div class="kicker">3 · What's wrong today</div>
   <h2>The shop's test swapped the model and left the design as it was</h2>
-  <img class="fig" style="max-height:300px;margin:6px auto 0" src="figures/bill.svg" alt="Bill by traffic slice, Claude vs Vega">
+  <p class="sub" style="margin-bottom:8px">Bill = price per token × tokens per request. Vega's price was about <b>half</b>, but it made <b>7.3 calls</b> per request vs Claude's 3.9.</p>
+  <img class="fig" style="max-height:250px;margin:0 auto" src="figures/bill.svg" alt="Bill by traffic slice, Claude vs Vega">
   <div class="row" style="margin-top:auto">
     <div class="col"><div class="num mid vega">−23%</div><div class="lbl">[−44%, +3%]: could be chance</div></div>
     <div class="col"><div class="num mid bad">59%</div><div class="lbl">of Czech requests got "we have nothing" where Claude found a book</div></div>
@@ -183,35 +184,22 @@
   <footer>→ <code>results/cost_report.md</code> · <code>results/bootstrap_report.md</code></footer>
 </section>
 
-<!-- ================================================================ 4 data -->
-<section>
-  <div class="kicker">4 · Data preparation</div>
-  <h2>No catalogue and no labels were given, so I derived both from the traces</h2>
-  <div class="pipe center">
-    <div class="step"><div class="n">input</div><div class="t">Raw traces</div><div class="d">every tool call and result</div></div><div class="arrow">→</div>
-    <div class="step"><div class="n">catalogue</div><div class="t">100 books</div><div class="d">rebuilt from tool results, 0 conflicts</div></div><div class="arrow">→</div>
-    <div class="step"><div class="n">mentions</div><div class="t">Books per answer</div><div class="d">free text → catalogue ids</div></div><div class="arrow">→</div>
-    <div class="step"><div class="n">checks</div><div class="t">Automatic tests</div><div class="d">exists · in stock · in budget · language</div></div>
-  </div>
-  <p style="margin:0"><b>Why no hand labels?</b> Deciding what counts as a good recommendation is the shop's call, not mine. The question is also relative: <i>cheaper, and not worse than Claude</i>.</p>
-  <footer>→ <code>src/catalogue.py</code> · <code>src/mentions.py</code> · <code>src/checks.py</code></footer>
-</section>
-
 <!-- ================================================================ 5 evaluation -->
 <section>
-  <div class="kicker">5 · Evaluation</div>
+  <div class="kicker">4 · Evaluation</div>
   <h2>Measuring quality without labels: Claude vs itself sets the bar</h2>
+  <p class="sub">No catalogue and no labels were given: I rebuilt the catalogue from the tool results (100 books, 0 conflicts) and turned every answer into catalogue ids that automatic checks can test.</p>
   <div class="row center">
     <div class="col card"><div class="num claude">98%</div><div class="lbl">of the time, run 2 shares at least one book with run 1</div></div>
     <div class="col card"><div class="num claude">0.82</div><div class="lbl">average book overlap between the runs (Jaccard)</div></div>
     <div class="col card" style="flex:1.4;background:var(--blue-light)"><h3>The rule for any change</h3><p>The candidate may differ from Claude run 1 <b>no more than run 2 does</b>, on the same requests, Czech and English separately, with bootstrap error bars.</p></div>
   </div>
   <p class="muted" style="margin:0">Limit: this proves "not worse than Claude", not "good".</p>
-  <footer>→ <code>results/quality_report.md</code> · <code>src/bootstrap.py</code></footer>
+  <footer>→ <code>src/catalogue.py</code> · <code>src/checks.py</code> · <code>results/quality_report.md</code> · <code>src/bootstrap.py</code></footer>
 </section>
 
 <section>
-  <div class="kicker">5 · Evaluation · one request, r036</div>
+  <div class="kicker">4 · Evaluation · one request, r036</div>
   <h2>Claude switches to English. Vega keeps searching in Czech</h2>
   <p class="sub">"Hledám detektivku z vesnice, něco oddechového bez krve… do 400 Kč."</p>
   <div class="row">
@@ -236,15 +224,18 @@ search "detektivka"            <span class="e">→ []</span>
 </section>
 
 <section>
-  <div class="kicker">5 · Evaluation</div>
+  <div class="kicker">4 · Evaluation</div>
   <h2>The gap comes from the search loop, not from writing the answer</h2>
-  <img class="fig" style="max-height:320px" src="figures/quality_noise_floor.svg" alt="Quality difference vs the noise floor">
-  <p style="margin-top:auto;margin-bottom:0">Given Claude's search results, Vega is <b>within the noise floor in English</b>. All 5 of its Czech misses are correct books with <b>translated titles</b>: returning book ids fixes them.</p>
-  <footer>→ <code>results/bootstrap_report.md</code></footer>
+  <img class="fig" style="max-height:290px" src="figures/quality_noise_floor.svg" alt="Quality difference vs the noise floor">
+  <div class="row" style="margin-top:auto;align-items:flex-end">
+    <div class="col" style="flex:1.6"><p style="margin:0">Given Claude's search results, Vega is <b>within the noise floor in English</b>. All 5 of its Czech misses are correct books with <b>translated titles</b>: returning book ids fixes them.</p></div>
+    <div class="col"><div class="num mid"><span class="claude">68%</span> <span class="muted" style="font-size:30px">vs</span> <span class="vega">11%</span></div><div class="lbl">Czech searches that find a right book: <span class="claude">Claude's</span> vs <span class="vega">Vega's</span> queries. <b>The query writer decides.</b></div></div>
+  </div>
+  <footer>→ <code>results/bootstrap_report.md</code> · <code>results/retrieval_report.md</code></footer>
 </section>
 
 <section>
-  <div class="kicker">5 · Evaluation</div>
+  <div class="kicker">4 · Evaluation</div>
   <h2>Every saving is shown next to its quality</h2>
   <table class="center">
     <tr><th>Change</th><th class="r">Cost / request</th><th class="r">vs today</th><th>Quality</th></tr>
@@ -260,7 +251,7 @@ search "detektivka"            <span class="e">→ []</span>
 
 <!-- ================================================================ 6 proposal -->
 <section>
-  <div class="kicker">6 · The proposal</div>
+  <div class="kicker">5 · The proposal</div>
   <h2>The LLM picks from 10 candidates. Plain code does the rest</h2>
   <div class="pipe center">
     <div class="step"><div class="n">1</div><div class="t">Guard</div><div class="d">stops scrapers, injections, huge pastes</div></div><div class="arrow">→</div>
@@ -278,7 +269,7 @@ search "detektivka"            <span class="e">→ []</span>
 </section>
 
 <section>
-  <div class="kicker">6 · The proposal · demo</div>
+  <div class="kicker">5 · The proposal · demo</div>
   <h2>The plain-code parts already run on the 100 real requests</h2>
   <div class="row center">
     <div class="col card"><div class="num good">8 / 8</div><div class="lbl">abuse requests stopped by the guard</div></div>
@@ -290,7 +281,7 @@ search "detektivka"            <span class="e">→ []</span>
 </section>
 
 <section>
-  <div class="kicker">6 · The proposal</div>
+  <div class="kicker">5 · The proposal</div>
   <h2>What the prototype revealed: a wrong "we have nothing" can't be validated</h2>
   <p class="sub">The validator rejects a wrong book. A wrong "nothing" gives it nothing to check.</p>
   <div class="row center">
@@ -303,7 +294,7 @@ search "detektivka"            <span class="e">→ []</span>
 </section>
 
 <section>
-  <div class="kicker">6 · The proposal</div>
+  <div class="kicker">5 · The proposal</div>
   <h2>Rollout: one change per phase, each behind a quality gate</h2>
   <div class="row center">
     <div class="phase"><h3>1 · Quick fixes</h3><div class="num claude">−57%</div><p>Claude stays; no billed retries, caching, guard</p><div class="gate">Gate: answers within the noise floor</div></div>
@@ -315,7 +306,7 @@ search "detektivka"            <span class="e">→ []</span>
 </section>
 
 <section>
-  <div class="kicker">6 · The proposal</div>
+  <div class="kicker">5 · The proposal</div>
   <h2>A price guarantee needs a worst case. Today there isn't one</h2>
   <img class="fig" style="max-height:320px" src="figures/price_guarantee.svg" alt="Cost per request, today vs prototype, with B's cap">
   <div class="row" style="margin-top:auto">
@@ -327,7 +318,7 @@ search "detektivka"            <span class="e">→ []</span>
 
 <!-- ================================================================ 7 wrap-up -->
 <section>
-  <div class="kicker">7 · Limits and next steps</div>
+  <div class="kicker">6 · Limits and next steps</div>
   <h2>What isn't proven yet, and the first two weeks</h2>
   <div class="row center">
     <div class="col">
@@ -346,6 +337,14 @@ search "detektivka"            <span class="e">→ []</span>
   <div class="kicker">Thank you</div>
   <h2>Change the work first, the model last,<br>and prove at every step that quality held.</h2>
   <p class="sub" style="margin-top:24px">Deep dives: the long deck (<code>deck_long.html</code>, appendix D1–D17) and the repo, starting from <code>README.md</code></p>
+</section>
+
+<section>
+  <div class="kicker">Backup · Deployment</div>
+  <h2>Where it runs: one EU region, standard parts</h2>
+  <img class="fig" style="max-height:440px" src="figures/request_flow.svg" alt="Request flow of the deployed design">
+  <p class="muted" style="margin:auto 0 0">The same design on AWS Frankfurt or Scaleway Paris. Only the monthly hosting bill and EU independence differ.</p>
+  <footer>→ <code>design.md</code> §8</footer>
 </section>
 
 </div>

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regenerate the figures and export both decks to PDF (one slide per page):
-#   deck.html -> deck.pdf (main, 20 slides), deck_long.html -> deck_long.pdf (long, with appendix)
+#   deck.html -> deck.pdf (main, 19 slides + 1 backup), deck_long.html -> deck_long.pdf (long, with appendix)
 #
 # First time only:
 #   uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
