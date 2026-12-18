@@ -18,7 +18,8 @@ import design_cost as dc  # noqa: E402
 from bootstrap import cost_diffs, quality_diffs  # noqa: E402
 from checks import language, segment  # noqa: E402
 from cost import scenarios  # noqa: E402
-from load import ROOT, load_traces_a, load_traces_c, logical_turns, tool_results, user_message  # noqa: E402
+from load import (ROOT, load_traces_a, load_traces_c, logical_turns, timed_out_calls,  # noqa: E402
+                  tool_results, user_message)
 
 OUT = ROOT / "presentation" / "figures"
 
@@ -288,7 +289,203 @@ def fig_price_guarantee():
     save(fig, "price_guarantee")
 
 
+# ================================================================ figures for the main deck (deck.html)
+STEPS = [("1 Scan the files", 1, 1), ("2 Understand the customer", 2, 2),
+         ("3 Data preparation", 1.5, 0.5), ("4 Quality checks + noise floor", 2, 2),
+         ("5 Cost diagnosis + simulations", 2, 1.5), ("5b More offline measurements", 0, 1.5),
+         ("6 Design + cost model", 1.5, 1.5), ("6b Offline prototype", 0, 1.5),
+         ("6c AWS variant", 0, 0.5)]   # (step, planned h, actual h) from solution_steps.md
+
+
+def fig_time_split():
+    """Actual hours grouped by kind of work: how much came before the first experiment."""
+    groups = [("Understand", ["1", "2"], "#0f4a96"),
+              ("Prepare\ndata", ["3"], "#2370cd"),
+              ("Measure, evaluate", ["4", "5", "5b"], "#84b9f3"),
+              ("Design, prototype", ["6", "6b", "6c"], "#b5b5b5")]
+    hours = [sum(s[2] for s in STEPS if s[0].split()[0] in ids) for _, ids, _ in groups]
+    total = sum(hours)
+    fig, ax = plt.subplots(figsize=(11, 2.3))
+    left = 0
+    for (name, _, c), h in zip(groups, hours):
+        ax.barh(0, h, left=left, height=0.6, color=c, edgecolor="white", linewidth=3)
+        dark = c in ("#0f4a96", "#2370cd")
+        if h >= 1:
+            ax.text(left + h / 2, 0, f"{name}\n{h:g} h", ha="center", va="center", fontsize=12,
+                    color="white" if dark else INK, linespacing=1.25)
+        else:   # too narrow for a label inside: put it below
+            ax.annotate(f"{name.replace(chr(10), ' ')} {h:g} h", (left + h / 2, -0.3), xytext=(left + h / 2, -0.62),
+                        ha="center", va="top", fontsize=11, color=INK,
+                        arrowprops=dict(arrowstyle="-", color=INK2, linewidth=1))
+        left += h
+    first = hours[0] + hours[1]
+    ax.annotate(f"first experiment after {first:g} h ({first / total:.0%} of the time)", (first, 0.33),
+                xytext=(first, 0.75), ha="center", fontsize=12, color=INK,
+                arrowprops=dict(arrowstyle="-|>", color=INK, linewidth=1.2))
+    ax.set_xlim(0, total)
+    ax.set_ylim(-0.9, 1.0)
+    ax.axis("off")
+    save(fig, "time_split")
+
+
+def fig_traffic():
+    """Share of the 100 requests vs share of Claude's bill, by kind of traffic."""
+    run1 = load_traces_a()["1"]
+    count = {k: 0 for k in bill_by_slice({})}
+    for t in run1.values():
+        s = segment(t)
+        key = ("customers, Czech" if language(user_message(t)) == "cs" else "customers, English") \
+            if s == "customer" else "3 pasted reading logs" if s == "giant_paste" else "scraper + injections"
+        count[key] += 1
+    bill = bill_by_slice(run1)
+    colours = [BLUE, "#84b9f3", "#666666", "#b5b5b5"]
+    fig, ax = plt.subplots(figsize=(10, 2.4))
+    for y, (name, parts) in zip([1, 0], [("share of the 100 requests", count), ("share of Claude's bill", bill)]):
+        total, left = sum(parts.values()), 0
+        for (k, v), c in zip(parts.items(), colours):
+            ax.barh(y, v / total, left=left, height=0.55, color=c, edgecolor="white", linewidth=2,
+                    label=k if y == 1 else None)
+            if v / total > 0.035:
+                ax.text(left + v / total / 2, y, f"{v / total:.0%}", ha="center", va="center", fontsize=12,
+                        color="white" if c in (BLUE, "#666666") else INK)
+            left += v / total
+    ax.set_yticks([1, 0], ["share of the 100 requests", "share of Claude's bill"])
+    ax.set_xlim(0, 1)
+    ax.xaxis.set_visible(False)
+    ax.spines["bottom"].set_visible(False)
+    ax.legend(ncol=4, loc="upper left", bbox_to_anchor=(0, -0.05), fontsize=11)
+    save(fig, "traffic")
+
+
+def fig_timeouts():
+    """Latency of every Claude run-1 call: the wall at 30 s is the client timeout."""
+    run1 = load_traces_a()["1"]
+    calls, failed = [], []
+    for t in run1.values():
+        bad = {id(c) for c in timed_out_calls(t)}
+        for c in t["turns"]:
+            (failed if id(c) in bad else calls).append(c["latency_ms"] / 1000)
+    bins = [i * 1.5 for i in range(0, 25)]
+    fig, ax = plt.subplots(figsize=(10, 3.0))
+    ax.hist([calls, failed], bins=bins, stacked=True, color=[BLUE, ORANGE], edgecolor="white", linewidth=1.5,
+            label=["call answered", "call hit the timeout, re-sent; still billed"])
+    ax.axvline(30, color=INK2, linewidth=1.2, linestyle=(0, (4, 3)))
+    ax.text(30.4, ax.get_ylim()[1] * 0.92, "client timeout 30 s", fontsize=11, color=INK2, va="top")
+    ax.set_xlabel("latency of one model call, s (Claude run 1, all 100 requests)")
+    ax.set_ylabel("calls")
+    hgrid(ax, "y")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.45, 0.95))
+    save(fig, "timeouts")
+
+
+def fig_latency():
+    """p50 and p90 end-to-end latency per customer request vs the targets."""
+    import cost
+    rows = {}
+    for line in cost.latency().splitlines()[2:]:
+        name, p50, p90, _ = [c.strip() for c in line.strip("|").split("|")]
+        rows[name] = (float(p50[:-2]), float(p90[:-2]))
+    show = [("Claude, today", "Claude agent loop, today"),
+            ("Claude, without billed retries", "Claude agent loop, + L1 no timeout retries"),
+            ("Vega, the shop's test", "Vega agent loop, today"),
+            ("2-call workflow, Claude answers", "L4 workflow: claude-sol-5"),
+            ("2-call workflow, Vega answers", "L4 workflow: mistral-vega-3")]
+    fig, ax = plt.subplots(figsize=(10, 3.0))
+    ax.axvspan(0, 5, color="#e8f1fc", zorder=0)
+    ax.axvline(10, color=INK2, linewidth=1.2, linestyle=(0, (4, 3)))
+    ax.text(0.3, -0.45, "target p50 ≤ 5 s", fontsize=10, color=INK2, va="center")
+    ax.text(10.4, -0.45, "target p90 ≤ 10 s", fontsize=10, color=INK2, va="center")
+    for i, (label, key) in enumerate(show):
+        y = len(show) - 1 - i
+        p50, p90 = rows[key]
+        ax.plot([p50, p90], [y, y], color=AXIS, linewidth=2, zorder=1)
+        ax.plot(p50, y, "o", markersize=10, color=BLUE, markeredgecolor="white", markeredgewidth=2, zorder=2)
+        ax.plot(p90, y, "D", markersize=9, color=ORANGE, markeredgecolor="white", markeredgewidth=2, zorder=2)
+        ax.text(max(p90, 10) + 1, y, f"p50 {p50:.1f} s · p90 {p90:.1f} s", va="center", fontsize=11)
+    ax.set_yticks(range(len(show)), [s[0] for s in show][::-1])
+    ax.set_xlim(0, 52)
+    ax.set_ylim(-0.75, len(show) - 0.4)
+    ax.set_xlabel("seconds per customer request (● p50, ◆ p90)")
+    hgrid(ax)
+    save(fig, "latency")
+
+
+def fig_query_writer():
+    """Same search engine, different query writers: does the search return a right book?"""
+    rows = {}
+    for line in open(ROOT / "results" / "retrieval_report.md", encoding="utf-8"):
+        if line.startswith("| OLD") or line.startswith("| NEW"):
+            c = [x.strip() for x in line.strip().strip("|").split("|")]
+            pct = lambda s: int(s.split("(")[1].rstrip("%)")) / 100
+            rows[c[0]] = (pct(c[2]), pct(c[3]))
+    show = [("Claude writes the queries", rows["OLD search, Claude's turn-1 queries (measured)"], BLUE),
+            ("Vega writes the queries", rows["OLD search, Vega's turn-1 query (measured, Vega full run)"], ORANGE),
+            ("nobody: the raw customer message*", rows["NEW search, raw customer message, no LLM planning"], "#b5b5b5")]
+    fig, ax = plt.subplots(figsize=(10, 3.0))
+    w = 0.26
+    for i, (label, (cs, en), c) in enumerate(show):
+        xs = [0 + (i - 1) * w, 1 + (i - 1) * w]
+        ax.bar(xs, [cs, en], width=w * 0.92, color=c, label=label)
+        for x, v in zip(xs, [cs, en]):
+            ax.text(x, v + 0.03, f"{v:.0%}", ha="center", fontsize=12)
+    ax.set_xticks([0, 1], ["Czech requests (37)", "English requests (47)"])
+    ax.set_ylim(0, 1.15)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    ax.set_ylabel("first search finds\na book Claude chose")
+    hgrid(ax, "y")
+    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1), fontsize=11)
+    ax.text(1.01, 0.12, "* my keyword rebuild of the search\n(the shop's search can't be re-run)",
+            transform=ax.transAxes, fontsize=10, color=INK2)
+    save(fig, "query_writer")
+
+
+def fig_agreement():
+    """Per request: how the answer's books compare with Claude run 1, by language."""
+    import json
+    rows = [json.loads(l) for l in open(ROOT / "results" / "checks.jsonl", encoding="utf-8")]
+    ref = {r["request_id"]: set(r["recommended"]) for r in rows if r["source"] == "claude_run1"}
+    sources = [("claude_run2", "Claude, run 2 (the noise floor)"),
+               ("replay:mistral-vega-3", "Vega, given Claude's search results"),
+               ("vega", "Vega, its own search loop (the shop's test)")]
+    cats = [("the same books", "#0f4a96"), ("some of the same", "#84b9f3"),
+            ("other books", "#d9d9d9"), ('"we have nothing"', "#c0392b")]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 2.8), sharey=True, gridspec_kw={"wspace": 0.16})
+    for ax, lg, title in [(axes[0], "cs", "Czech requests"), (axes[1], "en", "English requests")]:
+        for i, (src, label) in enumerate(sources):
+            rs = [r for r in rows if r["source"] == src and r["segment"] == "customer" and r["lang"] == lg
+                  and "named" in r and ref[r["request_id"]]]
+            n = {k: 0 for k, _ in cats}
+            for r in rs:
+                a, b = set(r["recommended"]), ref[r["request_id"]]
+                k = ('"we have nothing"' if r["empty"] else "the same books" if a == b
+                     else "some of the same" if a & b else "other books")
+                n[k] += 1
+            y, left = len(sources) - 1 - i, 0
+            for k, c in cats:
+                v = n[k] / len(rs)
+                ax.barh(y, v, left=left, height=0.6, color=c, edgecolor="white", linewidth=2,
+                        label=k if (i == 0 and lg == "cs") else None)
+                if v >= 0.08:
+                    ax.text(left + v / 2, y, f"{v:.0%}", ha="center", va="center", fontsize=11,
+                            color="white" if c in ("#0f4a96", "#c0392b") else INK)
+                left += v
+            ax.text(1.01, y, f"n={len(rs)}", va="center", fontsize=10, color=INK2)
+        ax.set_xlim(0, 1)
+        ax.set_title(title, loc="left", fontsize=13)
+        ax.xaxis.set_visible(False)
+        ax.spines["bottom"].set_visible(False)
+    axes[0].set_yticks(range(len(sources)), [s[1] for s in sources][::-1])
+    fig.legend(ncol=4, loc="upper left", bbox_to_anchor=(0.25, 0.02), fontsize=11)
+    save(fig, "agreement")
+
+
 def main():
+    fig_time_split()
+    fig_traffic()
+    fig_timeouts()
+    fig_latency()
+    fig_query_writer()
+    fig_agreement()
     fig_timeline()
     fig_bill()
     fig_czech_search()

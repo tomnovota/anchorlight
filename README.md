@@ -10,7 +10,7 @@ A take-home for Anchorlight AI. The task is in [TASK.md](TASK.md): an online boo
 
 Where a decision really belonged to the client, the documents say so and state what I decided instead (see [Decisions made without the client](#decisions-made-without-the-client)).
 
-The presentation is [presentation/deck.html](presentation/deck.html) (open it in a browser, ← → to move): 19 slides, one idea each, plus one backup slide on deployment, with a PDF copy at [presentation/deck.pdf](presentation/deck.pdf). The long version with all the details and the appendix (D1–D17) is [presentation/deck_long.html](presentation/deck_long.html) ([PDF](presentation/deck_long.pdf)), the backup for deep dives. This repo is the evidence behind it: **every number comes from code that can be re-run.**
+The presentation is [presentation/deck.html](presentation/deck.html) (open it in a browser, ← → to move; PDF: [presentation/deck.pdf](presentation/deck.pdf)). It tells the case through the way I worked, in 10 sections and 61 slides, figures over text: highlights, the workflow and AI use, the task's constraints, the customer, the previous test, what's wrong today, data preparation, evaluation, the proposal, then limits, rollout and deployment. A short version (19 slides + 1 backup) is [presentation/deck_short.html](presentation/deck_short.html) ([PDF](presentation/deck_short.pdf)). The long version with all the details and the appendix (D1–D17) is [presentation/deck_long.html](presentation/deck_long.html) ([PDF](presentation/deck_long.pdf)), the backup for deep dives. This repo is the evidence behind it: **every number comes from code that can be re-run.**
 
 ---
 
@@ -161,7 +161,7 @@ One customer message, step by step:
 
 ## How to read this repo
 
-The sections follow the deck.
+The sections follow the long deck (`deck_long.html`).
 
 | Deck section | Read | What's there |
 |---|---|---|
@@ -212,7 +212,7 @@ python3 src/prototype.py --show r036 --answers vega_replay
 ```bash
 uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt   # or: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/playwright install chromium
-./presentation/export_pdf.sh     # src/figures.py → presentation/figures/*.svg, then deck.html → deck.pdf, deck_long.html → deck_long.pdf
+./presentation/export_pdf.sh     # src/figures.py → presentation/figures/*.svg, then deck.html → deck.pdf, deck_short.html → deck_short.pdf, deck_long.html → deck_long.pdf
 ```
 
 ## Repository layout
@@ -254,7 +254,8 @@ src/
 
 results/                 generated; do not edit by hand
 presentation/
-  deck.html, deck.pdf    the slides: 19 + 1 backup, one idea each (English; the talk is in Czech)
+  deck.html, deck.pdf    the main slides: 10 sections, 61 slides, figures over text (English; the talk is in Czech)
+  deck_short.html/.pdf   the short version: 19 + 1 backup, one idea each
   deck_long.html/.pdf    the long version with every detail and appendix D1–D17
   figures/               SVG figures from src/figures.py
   export_pdf.sh          figures + PDF in one step

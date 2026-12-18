@@ -195,6 +195,6 @@ Everything that can still be measured from the given data, done before the desig
 - **README.md** written for reviewers; `CLAUDE.md` updated (presentation folder, fact sources).
 
 ## ▶ Where to continue (next session)
-1. The user reviews the decks (`presentation/deck.html` 20 slides, `presentation/deck_long.html` long) and README → iterate; re-export with `./presentation/export_pdf.sh`.
+1. The user reviews the decks (`presentation/deck.html` main, 61 slides; `presentation/deck_short.html` 20 slides; `presentation/deck_long.html` long) and README → iterate; re-export with `./presentation/export_pdf.sh`.
 2. Commit everything, including `presentation/`, when the user asks.
 3. Rehearse: the deck in Czech, the live demo `python3 src/prototype.py --show r036 --answers vega_replay`.

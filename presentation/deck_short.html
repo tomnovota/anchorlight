@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bookshop assistant: cost and quality</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Compact deck: same story as deck_long.html, one idea per slide. Every number is taken from deck_long.html,
+     whose numbers trace to results/ (see README). The full deck is the backup for deep dives. -->
+<style>
+  :root {
+    --ink: #191919; --ink2: #6b6b6b; --line: #e7e7e7; --plane: #f6f7f9;
+    --blue: #257de0; --blue-dark: #0f4a96; --blue-light: #e8f1fc; --orange: #f47230;
+    --measured: #0f4a96; --simulated: #2370cd; --modelled: #84b9f3;
+    --good: #006c10; --bad: #c0392b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #2b2d31; }
+  body { font-family: Inter, "Helvetica Neue", Arial, "DejaVu Sans", sans-serif; color: var(--ink); }
+  #deck { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center center; }
+  section {
+    position: absolute; inset: 0; width: 1280px; height: 720px; background: #fff;
+    padding: 64px 88px 64px; display: none; flex-direction: column; overflow: hidden;
+  }
+  section.active { display: flex; }
+  .kicker { color: var(--blue); font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 14px; }
+  h1 { font-size: 54px; margin: 0 0 18px; letter-spacing: -0.02em; line-height: 1.1; }
+  h2 { font-size: 40px; margin: 0 0 12px; letter-spacing: -0.015em; line-height: 1.15; }
+  .sub { color: var(--ink2); font-size: 22px; margin: 0 0 28px; line-height: 1.4; }
+  p, li { font-size: 22px; line-height: 1.45; }
+  ul { margin: 0; padding-left: 26px; } li { margin: 8px 0; }
+  b { font-weight: 650; }
+  .muted { color: var(--ink2); } .good { color: var(--good); } .bad { color: var(--bad); }
+  .vega { color: #c4531b; } .claude { color: var(--blue-dark); }
+  .row { display: flex; gap: 28px; align-items: stretch; }
+  .col { flex: 1; min-width: 0; }
+  .center { margin-top: auto; margin-bottom: auto; }
+  .fig { display: block; max-width: 100%; margin: 0 auto; }
+  .card { background: var(--plane); border-radius: 14px; padding: 22px 26px; }
+  .card h3 { margin: 0 0 8px; font-size: 21px; }
+  .card p { font-size: 19px; margin: 0; color: #333; }
+  .num { font-size: 64px; font-weight: 750; letter-spacing: -0.03em; line-height: 1; margin-bottom: 10px; }
+  .num.mid { font-size: 52px; }
+  .lbl { font-size: 19px; color: #333; line-height: 1.35; }
+  .note { font-size: 16px; color: var(--ink2); margin-top: auto; }
+  code { font-family: "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: .85em; background: #f0f1f3; padding: 2px 6px; border-radius: 5px; }
+  table { border-collapse: collapse; width: 100%; font-size: 21px; }
+  th { text-align: left; font-weight: 600; color: var(--ink2); font-size: 14px; text-transform: uppercase; letter-spacing: .05em; border-bottom: 2px solid var(--ink); padding: 8px 12px; }
+  td { border-bottom: 1px solid var(--line); padding: 12px 12px; }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.hl td { background: var(--blue-light); font-weight: 650; }
+  tr.dim td { color: #9a9a9a; }
+  .ev { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 10px; color: #fff; vertical-align: 3px; text-transform: uppercase; letter-spacing: .04em; }
+  .ev.m { background: var(--measured); } .ev.s { background: var(--simulated); }
+  .ev.d { background: var(--modelled); color: var(--ink); }
+  /* section divider */
+  .divider { justify-content: center; background: var(--plane); }
+  .divider .n { font-size: 120px; font-weight: 800; color: var(--blue-light); line-height: 1; -webkit-text-stroke: 2px var(--blue); }
+  .divider h2 { font-size: 46px; margin-top: 10px; }
+  /* traces */
+  .trace { font-family: "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 17px; line-height: 1.55; background: #1f2329; color: #e6e6e6; border-radius: 12px; padding: 20px 22px; white-space: pre-wrap; margin: 0; }
+  .trace .k { color: #8ab4f8; font-weight: 600; } .trace .e { color: #ff8a65; } .trace .g { color: #7fd18b; } .trace .c { color: #9aa0a6; }
+  /* pipeline */
+  .pipe { display: flex; gap: 10px; align-items: stretch; }
+  .step { flex: 1; border: 2px solid var(--blue); border-radius: 12px; padding: 16px 12px; background: var(--blue-light); text-align: center; }
+  .step .n { font-size: 13px; color: var(--blue-dark); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .step .t { font-size: 21px; font-weight: 650; margin-top: 6px; }
+  .step .d { font-size: 15px; color: #444; margin-top: 6px; line-height: 1.3; }
+  .step.llm { border-color: var(--orange); background: #fff1e8; }
+  .step.llm .n { color: #a8441a; }
+  .arrow { align-self: center; color: var(--ink2); font-size: 24px; }
+  .phase { flex: 1; border-top: 6px solid var(--blue); background: var(--plane); border-radius: 0 0 14px 14px; padding: 20px 24px; }
+  .phase .num { font-size: 46px; }
+  .phase h3 { margin: 0 0 10px; font-size: 22px; }
+  .phase p { font-size: 18px; margin: 10px 0 0; color: #333; }
+  .phase .gate { font-size: 17px; color: var(--ink2); border-top: 1px solid #ddd; padding-top: 10px; margin-top: 14px; }
+  footer { position: absolute; left: 88px; right: 88px; bottom: 22px; font-size: 13px; color: #9a9a9a; text-align: right; }
+  footer code { font-size: 12.5px; }
+  .idx { position: absolute; top: 22px; right: 30px; font-size: 13px; color: #a8a8a8; font-variant-numeric: tabular-nums; }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { background: #fff; }
+    #deck { position: static; transform: none !important; width: auto; height: auto; }
+    section { position: relative; display: flex !important; page-break-after: always; break-after: page; }
+  }
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- ================================================================ title -->
+<section style="justify-content:center">
+  <div class="kicker">Anchorlight AI · take-home</div>
+  <h1>The bookshop assistant:<br>cutting the bill without losing quality</h1>
+  <p class="sub">Treated as a real customer engagement, not a 100-request exercise</p>
+</section>
+
+<section>
+  <div class="kicker">The answer first</div>
+  <h2>The model isn't what makes it expensive. The design is.</h2>
+  <div class="row center">
+    <div class="col card"><div class="num vega">−23%</div><div class="lbl"><b>The shop's Vega test</b><br>not reliably cheaper [−44%, +3%]; Czech answers broke</div><p style="margin-top:12px"><span class="ev m">measured</span></p></div>
+    <div class="col card"><div class="num claude">−57%</div><div class="lbl"><b>Quick fixes on Claude</b><br>same answers; configuration only</div><p style="margin-top:12px"><span class="ev s">simulated</span></p></div>
+    <div class="col card"><div class="num" style="color:#4a8fe0">−88%</div><div class="lbl"><b>New EU pipeline</b><br>p50 10 s → ~2 s; worst case capped</div><p style="margin-top:12px"><span class="ev d">modelled</span></p></div>
+  </div>
+  <p style="margin-bottom:0"><b>−57% is the number to promise. −88% is the target</b>, reached only through quality gates.</p>
+</section>
+
+<section>
+  <div class="kicker">How I worked</div>
+  <h2>12 hours with Claude Code; every number comes from code</h2>
+  <img class="fig" style="max-height:330px;margin-top:10px" src="figures/timeline.svg" alt="Planned vs actual hours per step">
+  <div class="row" style="margin-top:auto">
+    <div class="col"><p style="margin:0"><b>Rules for the AI</b><br><span class="muted">no API calls, no hand labels, never touch <code>data/</code></span></p></div>
+    <div class="col"><p style="margin:0"><b>Results in files</b><br><span class="muted">not in the chat; <code>./run_all.sh</code> rebuilds all</span></p></div>
+    <div class="col"><p style="margin:0"><b>Checked</b><br><span class="muted">flags read by hand; final audit of every number</span></p></div>
+  </div>
+  <footer>→ <code>CLAUDE.md</code> · <code>ai_sessions.md</code> · <code>solution_steps.md</code></footer>
+</section>
+
+<!-- ================================================================ 1 scan -->
+<section>
+  <div class="kicker">1 · What I received</div>
+  <h2>The data held a gift: Claude answered the same 100 requests twice</h2>
+  <div class="row center">
+    <div class="col card"><h3>Claude, run 1</h3><p>A week of real traffic</p></div>
+    <div class="col card" style="background:var(--blue-light)"><h3>Claude, run 2</h3><p>The same requests, sent again<br><b>→ how much a good answer varies on its own</b></p></div>
+    <div class="col card"><h3>Vega</h3><p>The shop's test of a cheaper model</p></div>
+    <div class="col card"><h3>Replays</h3><p>Single turns sent to 4 other models, with <i>Claude's</i> history</p></div>
+  </div>
+  <p class="muted" style="margin:0">That variation, the <b>noise floor</b>, becomes the bar for every change.</p>
+  <footer>→ <code>notes.md</code> · <code>notebooks/data_exploration.ipynb</code></footer>
+</section>
+
+<!-- ================================================================ 2 customer -->
+<section>
+  <div class="kicker">2 · Understanding the customer</div>
+  <h2>Quality comes first, because a lost sale costs more than the assistant</h2>
+  <div class="row center">
+    <div class="col card"><div class="num mid">0.84 CZK</div><div class="lbl">what one request costs today</div></div>
+    <div class="col card" style="background:#fdecea"><div class="num mid bad">0.90–1.26 CZK</div><div class="lbl">what each request loses if conversion drops by <b>1 percentage point</b></div></div>
+  </div>
+  <p class="muted" style="margin:0">Median book 359 CZK × an assumed 25–35% margin. <span class="ev d">modelled</span></p>
+  <footer>→ <code>understand_customer.md</code> · <code>results/design_cost_report.md</code> §10</footer>
+</section>
+
+<section>
+  <div class="kicker">2 · Understanding the customer</div>
+  <h2>"Which model?" is the second question</h2>
+  <p class="sub">The first one: <b>what work is the shop paying for?</b></p>
+  <div class="row center">
+    <div class="col">
+      <p style="margin-top:0">Today the model makes up for weak tools, at flagship prices:</p>
+      <ul><li>every Czech search that finds nothing</li><li>every round trip to check stock</li><li>every pasted 37k-token log, sent again on every call</li><li>every scraper request</li></ul>
+    </div>
+    <div class="col card" style="align-self:center"><p style="font-size:21px">A cheaper model that makes up for them worse needs <b>more calls</b>, and quality drops.</p></div>
+  </div>
+  <footer>→ <code>understand_customer.md</code> §3</footer>
+</section>
+
+<!-- ================================================================ 3 today -->
+<section>
+  <div class="kicker">3 · What's wrong today</div>
+  <h2>Four problems cause most of the cost and the quality loss</h2>
+  <div class="row center">
+    <div class="col card"><div class="num bad">72%</div><div class="lbl">of Czech searches return nothing: the search understands English only</div></div>
+    <div class="col card"><div class="num bad">78%</div><div class="lbl">of the bill is input: the loop sends the whole history again on every call</div></div>
+    <div class="col card"><div class="num bad">31%</div><div class="lbl">of the bill is 3 pasted reading logs: there's no input cap</div></div>
+    <div class="col card"><div class="num bad">0</div><div class="lbl">book ids in the answers: free text, so clicks can't be measured</div></div>
+  </div>
+  <p class="muted" style="margin:0">12 more problems, each with evidence: full deck, <code>shortcomings.md</code></p>
+  <footer>→ <code>shortcomings.md</code> §1</footer>
+</section>
+
+<section>
+  <div class="kicker">3 · What's wrong today</div>
+  <h2>The shop's test swapped the model and left the design as it was</h2>
+  <p class="sub" style="margin-bottom:8px">Bill = price per token × tokens per request. Vega's price was about <b>half</b>, but it made <b>7.3 calls</b> per request vs Claude's 3.9.</p>
+  <img class="fig" style="max-height:250px;margin:0 auto" src="figures/bill.svg" alt="Bill by traffic slice, Claude vs Vega">
+  <div class="row" style="margin-top:auto">
+    <div class="col"><div class="num mid vega">−23%</div><div class="lbl">[−44%, +3%]: could be chance</div></div>
+    <div class="col"><div class="num mid bad">59%</div><div class="lbl">of Czech requests got "we have nothing" where Claude found a book</div></div>
+    <div class="col"><div class="num mid">0</div><div class="lbl">quality measures in the test: <b>it measured only the bill</b></div></div>
+  </div>
+  <footer>→ <code>results/cost_report.md</code> · <code>results/bootstrap_report.md</code></footer>
+</section>
+
+<!-- ================================================================ 5 evaluation -->
+<section>
+  <div class="kicker">4 · Evaluation</div>
+  <h2>Measuring quality without labels: Claude vs itself sets the bar</h2>
+  <p class="sub">No catalogue and no labels were given: I rebuilt the catalogue from the tool results (100 books, 0 conflicts) and turned every answer into catalogue ids that automatic checks can test.</p>
+  <div class="row center">
+    <div class="col card"><div class="num claude">98%</div><div class="lbl">of the time, run 2 shares at least one book with run 1</div></div>
+    <div class="col card"><div class="num claude">0.82</div><div class="lbl">average book overlap between the runs (Jaccard)</div></div>
+    <div class="col card" style="flex:1.4;background:var(--blue-light)"><h3>The rule for any change</h3><p>The candidate may differ from Claude run 1 <b>no more than run 2 does</b>, on the same requests, Czech and English separately, with bootstrap error bars.</p></div>
+  </div>
+  <p class="muted" style="margin:0">Limit: this proves "not worse than Claude", not "good".</p>
+  <footer>→ <code>src/catalogue.py</code> · <code>src/checks.py</code> · <code>results/quality_report.md</code> · <code>src/bootstrap.py</code></footer>
+</section>
+
+<section>
+  <div class="kicker">4 · Evaluation · one request, r036</div>
+  <h2>Claude switches to English. Vega keeps searching in Czech</h2>
+  <p class="sub">"Hledám detektivku z vesnice, něco oddechového bez krve… do 400 Kč."</p>
+  <div class="row">
+    <pre class="trace col"><span class="k">Claude · 3 turns · $0.017</span>
+search "detektivka vesnice …"  <span class="e">→ []</span>
+search "village cozy mystery"  <span class="g">→ 4 books</span>
+check stock ×4
+
+<span class="g">✓ 3 cosy village mysteries,
+  in stock, 199–219 Kč</span></pre>
+    <pre class="trace col"><span class="k">Vega · 13 turns · $0.033</span>
+search "detektivka vesnice …"  <span class="e">→ []</span>
+search "vesnická detektivka"   <span class="e">→ []</span>
+search "detektivka"            <span class="e">→ []</span>
+<span class="c">… 9 more Czech searches  → []</span>
+
+<span class="e">✗ suggests Agatha Christie's
+  "Murder on the Orient Express"</span>
+<span class="c">  ← a book the shop doesn't sell</span></pre>
+  </div>
+  <footer>→ <code>python3 src/prototype.py --show r036</code></footer>
+</section>
+
+<section>
+  <div class="kicker">4 · Evaluation</div>
+  <h2>The gap comes from the search loop, not from writing the answer</h2>
+  <img class="fig" style="max-height:290px" src="figures/quality_noise_floor.svg" alt="Quality difference vs the noise floor">
+  <div class="row" style="margin-top:auto;align-items:flex-end">
+    <div class="col" style="flex:1.6"><p style="margin:0">Given Claude's search results, Vega is <b>within the noise floor in English</b>. All 5 of its Czech misses are correct books with <b>translated titles</b>: returning book ids fixes them.</p></div>
+    <div class="col"><div class="num mid"><span class="claude">68%</span> <span class="muted" style="font-size:30px">vs</span> <span class="vega">11%</span></div><div class="lbl">Czech searches that find a right book: <span class="claude">Claude's</span> vs <span class="vega">Vega's</span> queries. <b>The query writer decides.</b></div></div>
+  </div>
+  <footer>→ <code>results/bootstrap_report.md</code> · <code>results/retrieval_report.md</code></footer>
+</section>
+
+<section>
+  <div class="kicker">4 · Evaluation</div>
+  <h2>Every saving is shown next to its quality</h2>
+  <table class="center">
+    <tr><th>Change</th><th class="r">Cost / request</th><th class="r">vs today</th><th>Quality</th></tr>
+    <tr><td>Claude today</td><td class="r">$0.0364</td><td class="r"></td><td>reference</td></tr>
+    <tr><td>+ stop paying for timed-out retries</td><td class="r">$0.0336</td><td class="r">−8%</td><td>unchanged</td></tr>
+    <tr><td>+ prompt caching</td><td class="r">$0.0232</td><td class="r">−36%</td><td>unchanged</td></tr>
+    <tr class="hl"><td>+ guard against scrapers and pastes</td><td class="r">$0.0155</td><td class="r">−57%</td><td>unchanged</td></tr>
+    <tr class="dim"><td>Vega in today's loop + the same fixes</td><td class="r">$0.0084</td><td class="r">−77%</td><td class="bad">Czech still broken</td></tr>
+  </table>
+  <p style="margin-bottom:0">The last row is the trap: <b>without the quality column it looks like the winner.</b></p>
+  <footer>→ <code>results/cost_report.md</code> §2</footer>
+</section>
+
+<!-- ================================================================ 6 proposal -->
+<section>
+  <div class="kicker">5 · The proposal</div>
+  <h2>The LLM picks from 10 candidates. Plain code does the rest</h2>
+  <div class="pipe center">
+    <div class="step"><div class="n">1</div><div class="t">Guard</div><div class="d">stops scrapers, injections, huge pastes</div></div><div class="arrow">→</div>
+    <div class="step llm"><div class="n">2 · small LLM</div><div class="t">Understand</div><div class="d">filters + Czech and English keywords</div></div><div class="arrow">→</div>
+    <div class="step"><div class="n">3</div><div class="t">Search</div><div class="d">multilingual, stock in the index</div></div><div class="arrow">→</div>
+    <div class="step llm"><div class="n">4 · one LLM call</div><div class="t">Choose</div><div class="d">1–3 books as ids + why</div></div><div class="arrow">→</div>
+    <div class="step"><div class="n">5</div><div class="t">Validate</div><div class="d">real, in stock, in budget; otherwise escalate</div></div>
+  </div>
+  <div class="row">
+    <div class="col"><div class="num mid">$0.0043</div><div class="lbl">per request (−88%) <span class="ev d">modelled</span></div></div>
+    <div class="col"><div class="num mid">~2 s</div><div class="lbl">p50 latency (today 10 s)</div></div>
+    <div class="col"><div class="num mid">EU</div><div class="lbl">Mistral models, EU hosting</div></div>
+  </div>
+  <footer>→ <code>design.md</code> §3</footer>
+</section>
+
+<section>
+  <div class="kicker">5 · The proposal · demo</div>
+  <h2>The plain-code parts already run on the 100 real requests</h2>
+  <div class="row center">
+    <div class="col card"><div class="num good">8 / 8</div><div class="lbl">abuse requests stopped by the guard</div></div>
+    <div class="col card"><div class="num good">0 / 89</div><div class="lbl">real customers blocked</div></div>
+    <div class="col card" style="flex:1.5"><div class="num">$0.42 → $0.014</div><div class="lbl">the most expensive request</div></div>
+  </div>
+  <p style="margin:0"><code>python3 src/prototype.py --show r036 --answers vega_replay</code> <span class="muted">(the LLM steps replay recorded answers)</span></p>
+  <footer>→ <code>prototype.md</code> · <code>results/prototype_report.md</code></footer>
+</section>
+
+<section>
+  <div class="kicker">5 · The proposal</div>
+  <h2>What the prototype revealed: a wrong "we have nothing" can't be validated</h2>
+  <p class="sub">The validator rejects a wrong book. A wrong "nothing" gives it nothing to check.</p>
+  <div class="row center">
+    <div class="col card"><h3>1 · A checkable reason</h3><p>"Out of stock" must cite books that really are out of stock</p></div>
+    <div class="col card"><h3>2 · A second opinion</h3><p>Unverified → the flagship model looks at the same candidates</p></div>
+    <div class="col card"><h3>3 · Never a dead end</h3><p>Always show the 3 closest books</p></div>
+  </div>
+  <p class="muted" style="margin:0">Vega's old loop: 23 wrong "nothing" answers → <b>1</b> gets past all three.</p>
+  <footer>→ <code>design.md</code> §3a · <code>results/prototype_report.md</code> §3</footer>
+</section>
+
+<section>
+  <div class="kicker">5 · The proposal</div>
+  <h2>Rollout: one change per phase, each behind a quality gate</h2>
+  <div class="row center">
+    <div class="phase"><h3>1 · Quick fixes</h3><div class="num claude">−57%</div><p>Claude stays; no billed retries, caching, guard</p><div class="gate">Gate: answers within the noise floor</div></div>
+    <div class="phase"><h3>2 · New pipeline</h3><div class="num claude">−63%</div><p>Claude still writes the answer</p><div class="gate">Gate: search finds ≥ today's books, in Czech too</div></div>
+    <div class="phase" style="border-top-color:#4a8fe0"><h3>3 · EU model</h3><div class="num" style="color:#4a8fe0">−88%</div><p>Only the answer model changes</p><div class="gate">Gate: noise floor in both languages, then an A/B test on clicks</div></div>
+  </div>
+  <p style="margin:0">If quality moves, we know which change caused it. The shop's test couldn't tell.</p>
+  <footer>→ <code>design.md</code> §6</footer>
+</section>
+
+<section>
+  <div class="kicker">5 · The proposal</div>
+  <h2>A price guarantee needs a worst case. Today there isn't one</h2>
+  <img class="fig" style="max-height:320px" src="figures/price_guarantee.svg" alt="Cost per request, today vs prototype, with B's cap">
+  <div class="row" style="margin-top:auto">
+    <div class="col"><div class="num mid bad">$0.003–$0.42</div><div class="lbl">per request today, no cap</div></div>
+    <div class="col"><div class="num mid good">≤ $0.043</div><div class="lbl">per request in B, from hard caps on calls and input</div></div>
+  </div>
+  <footer>→ <code>design.md</code> §7 · <code>results/prototype_report.md</code> §4</footer>
+</section>
+
+<!-- ================================================================ 7 wrap-up -->
+<section>
+  <div class="kicker">6 · Limits and next steps</div>
+  <h2>What isn't proven yet, and the first two weeks</h2>
+  <div class="row center">
+    <div class="col">
+      <h3 style="font-size:22px;margin:0 0 6px">Not proven</h3>
+      <ul><li>Czech search recall of the new search</li><li>Mistral Large 4's answers (not in the data)</li><li>"Good", only "not worse than Claude"</li><li>Small sample: 37 Czech requests</li></ul>
+    </div>
+    <div class="col">
+      <h3 style="font-size:22px;margin:0 0 6px">First two weeks</h3>
+      <ul><li><b>Ask about volume first:</b> below ~40k requests/month, phase 1 alone is cheapest</li><li>Ship phase 1, with tracing</li><li>Build an eval set from real traffic</li></ul>
+    </div>
+  </div>
+  <footer>→ <code>design.md</code> §9 · <code>results/design_cost_report.md</code> §6–8</footer>
+</section>
+
+<section style="justify-content:center">
+  <div class="kicker">Thank you</div>
+  <h2>Change the work first, the model last,<br>and prove at every step that quality held.</h2>
+  <p class="sub" style="margin-top:24px">Deep dives: the long deck (<code>deck_long.html</code>, appendix D1–D17) and the repo, starting from <code>README.md</code></p>
+</section>
+
+<section>
+  <div class="kicker">Backup · Deployment</div>
+  <h2>Where it runs: one EU region, standard parts</h2>
+  <img class="fig" style="max-height:440px" src="figures/request_flow.svg" alt="Request flow of the deployed design">
+  <p class="muted" style="margin:auto 0 0">The same design on AWS Frankfurt or Scaleway Paris. Only the monthly hosting bill and EU independence differ.</p>
+  <footer>→ <code>design.md</code> §8</footer>
+</section>
+
+</div>
+<script>
+  const slides = [...document.querySelectorAll("section")];
+  slides.forEach((s, i) => {
+    const idx = document.createElement("div");
+    idx.className = "idx"; idx.textContent = `${i + 1} / ${slides.length}`;
+    s.appendChild(idx);
+  });
+  let cur = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, j) => s.classList.toggle("active", j === cur));
+    history.replaceState(null, "", "#" + (cur + 1));
+  }
+  function fit() {
+    const k = Math.min(innerWidth / 1280, innerHeight / 720);
+    document.getElementById("deck").style.transform = `translate(-50%, -50%) scale(${k})`;
+  }
+  addEventListener("keydown", e => {
+    if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) show(cur + 1);
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) show(cur - 1);
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key === "p" || e.key === "P") print();
+  });
+  addEventListener("click", e => { if (!e.target.closest("a")) show(cur + (e.clientX > innerWidth / 3 ? 1 : -1)); });
+  addEventListener("resize", fit);
+  fit(); show(cur);
+</script>
+</body>
+</html>
